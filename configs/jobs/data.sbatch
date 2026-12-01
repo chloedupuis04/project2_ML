@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --partition=l40s
-#SBATCH --qos=build
-#SBATCH --cpus-per-task=16
+#SBATCH --qos=academic
+#SBATCH --cpus-per-task=8
 #SBATCH --time=04:00:00
 #SBATCH --output=data-%j.log
 set -e
@@ -9,4 +9,4 @@ source .venv/bin/activate
 export NANOCHAT_BASE_DIR=/scratch/$USER/nanochat
 mkdir -p $NANOCHAT_BASE_DIR/tokenizer
 cp tokenizer/* $NANOCHAT_BASE_DIR/tokenizer/
-python -m scripts.prepare_data --config configs/data/regmix.json --num-workers 14
+python -m scripts.prepare_data --config configs/data/regmix.json --num-workers 7
