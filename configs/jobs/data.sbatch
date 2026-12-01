@@ -1,6 +1,7 @@
 #!/bin/bash
 #SBATCH --partition=l40s
 #SBATCH --qos=academic
+#SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --time=04:00:00
 #SBATCH --output=data-%j.log
