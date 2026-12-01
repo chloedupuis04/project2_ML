@@ -15,4 +15,4 @@ python -m scripts.base_train --depth 8 --batch-size 256 --num-iterations 1908 --
     --mixture "fineweb:$W,finemath:$M,codeparrot:$C" --model-tag d8_$ID
 python -m scripts.chat_sft --model-tag d8_$ID --mixture "gsm8k:4,mbpp:8,tinygsm:1" \
     --device-batch-size 8 --val-every -1
-python -m scripts.evaluate --model sft:d8_$ID --output results/$ID.json
+python -m scripts.evaluate --model sft:d8_$ID --output results/$ID.json --save-outputs results/${ID}_outputs.jsonl
