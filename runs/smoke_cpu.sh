@@ -13,16 +13,7 @@ command -v uv &> /dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 [ -d ".venv" ] || uv venv
 # the CPU build of PyTorch on a laptop; on a GPU machine keep the CUDA build (the cpu and gpu extras replace each other)
 if command -v nvidia-smi &> /dev/null; then uv sync --extra gpu; else uv sync --extra cpu; fi
-
-# Activate the environment on Linux, macOS or Windows
-if [ -f ".venv/bin/activate" ]; then
-    source .venv/bin/activate
-elif [ -f ".venv/Scripts/activate" ]; then
-    source .venv/Scripts/activate
-else
-    echo "Virtual environment not found"
-    exit 1
-fi
+source .venv/bin/activate
 
 # tiny data: parts of 1 shard of FineMath and of CodeParrot, and three SFT sources
 python -m scripts.prepare_data --config configs/data/smoke.json --num-workers 4
