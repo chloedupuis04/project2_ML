@@ -1,0 +1,29 @@
+=== pretrain source 'finemath16': {'registry': 'finemath', 'num_shards': 16}
+Downloaded 00010.parquet
+Downloaded 00011.parquet
+Downloaded 00013.parquet
+Downloaded 00012.parquet
+Downloaded 00014.parquet
+Downloaded 00008.parquet
+Downloaded 00015.parquet
+Downloaded 00009.parquet
+[finemath16] part 1/16: 104,680 unique documents, 0 contaminated
+[finemath16] part 2/16: 104,680 unique documents, 1 contaminated
+[finemath16] part 3/16: 104,680 unique documents, 1 contaminated
+[finemath16] part 4/16: 104,680 unique documents, 0 contaminated
+[finemath16] part 5/16: 104,680 unique documents, 0 contaminated
+[finemath16] part 6/16: 104,680 unique documents, 1 contaminated
+[finemath16] part 7/16: 104,680 unique documents, 2 contaminated
+[finemath16] part 8/16: 104,680 unique documents, 2 contaminated
+[finemath16] part 9/16: 104,680 unique documents, 1 contaminated
+[finemath16] part 10/16: 104,680 unique documents, 2 contaminated
+[finemath16] part 11/16: 104,680 unique documents, 1 contaminated
+[finemath16] part 12/16: 104,680 unique documents, 1 contaminated
+[finemath16] part 13/16: 104,680 unique documents, 1 contaminated
+[finemath16] part 14/16: 104,680 unique documents, 1 contaminated
+[finemath16] part 15/16: 104,680 unique documents, 1 contaminated
+[finemath16] part 16/16: 104,680 unique documents, 1 contaminated
+[finemath16] built: {'raw': 1674880, 'empty': 0, 'filtered': 0, 'duplicates': 0, 'contaminated': 16, 'train': 1672864, 'val': 2000} -> /scratch/perrini/nanochat/data/finemath16 (fingerprint 33af072ebb03)
+
+Summary:
+  pretrain         finemath16: train 1,672,864 | val 2,000 | duplicates 0 | contaminated 16 | fingerprint 33af072ebb03
