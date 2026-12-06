@@ -9,22 +9,23 @@
 # CS-433 compute-limited LLM project: d12 on the best RegMix mixture (m16).
 #
 #   pretrain d12 on 10% FineWeb / 80% FineMath / 10% CodeParrot (~1.0e18 FLOPs)
-#   ->  SFT on GSM8K + MBPP + TinyGSM (no SmolTalk), batch 256  ->  greedy decoding
+#   ->  SFT exactly as the baseline (GSM8K + MBPP + TinyGSM + a bit of SmolTalk)  ->  greedy decoding
 #
-# Same model and schedule as runs/baseline.sh; only the data changes. Total: 34.4% of the 3e18 budget.
-# Measured on 1xL40S: pretraining 154 min, SFT 1 min, evaluation 1 min. Validation score: 24.90.
+# Same model, schedule and SFT as runs/baseline.sh; only the pretraining data changes. Total: ~35% of the 3e18 budget.
+# Measured on 1xL40S: pretraining 154 min. (24.90 was with our earlier SFT: no SmolTalk, batch 256.)
 #
 # Needs the data built first (runs/data.sh, then configs/data/d12_m16.json for finemath16).
 #
 #   sbatch runs/d12regmix.sh                   # on Kuma (Slurm)
 #   bash runs/d12regmix.sh                     # on a machine with a GPU, without Slurm
-#   SKIP_PRETRAIN=1 sbatch runs/d12regmix.sh   # reuse the base checkpoint, redo SFT + evaluation
+#   SKIP_PRETRAIN=1 SFT_TAG=d12_m16_bsft sbatch runs/d12regmix.sh   # reuse the base checkpoint, redo SFT + evaluation
 # =============================================================================
 set -e
 export OMP_NUM_THREADS=1 PYTHONUNBUFFERED=1
 export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-/scratch/$USER/nanochat}"
 NPROC="${NPROC:-1}"
-TAG="${TAG:-d12_m16}"                  # tag of the base and SFT checkpoints
+TAG="${TAG:-d12_m16}"                  # tag of the base checkpoint
+SFT_TAG="${SFT_TAG:-$TAG}"             # tag of the SFT checkpoint
 SKIP_PRETRAIN="${SKIP_PRETRAIN:-}"     # set to 1 to reuse an existing base checkpoint $TAG
 mkdir -p "$NANOCHAT_BASE_DIR" results
 
@@ -51,13 +52,13 @@ $LAUNCH scripts.base_train $SEP \
 fi
 
 # -----------------------------------------------------------------------------
-# SFT: the recipe of the d8 mixture runs (no SmolTalk, batch 256: ~42 steps), so d8 and d12 compare directly
+# SFT: exactly the baseline's (math, code, and a bit of general chat), so only the pretraining data differs
 $LAUNCH scripts.chat_sft $SEP \
-    --model-tag=$TAG \
-    --mixture="gsm8k:4,mbpp:8,tinygsm:1" \
-    --batch-size=256 --device-batch-size=8 \
-    --val-every=-1
+    --model-tag=$TAG --output-tag=$SFT_TAG \
+    --mixture="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1" \
+    --device-batch-size=8 \
+    --val-every=0 --save-every=25
 
 # -----------------------------------------------------------------------------
 # Evaluate on the validation suite (greedy decoding) + budget report; keep every answer for error analysis
-$LAUNCH scripts.evaluate $SEP --model sft:$TAG --output results/$TAG.json --save-outputs results/${TAG}_outputs.jsonl
+$LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output results/${SFT_TAG}.json --save-outputs results/${SFT_TAG}_outputs.jsonl
