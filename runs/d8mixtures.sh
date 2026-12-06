@@ -4,7 +4,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --time=02:00:00
 #SBATCH --array=1-10
-#SBATCH --output=mix-%A_%a.log
+#SBATCH --output=logs/d8mixtures/mix-%A_%a.log
 set -e
 source .venv/bin/activate
 export NANOCHAT_BASE_DIR=/scratch/$USER/nanochat OMP_NUM_THREADS=1 PYTHONUNBUFFERED=1

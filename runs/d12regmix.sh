@@ -4,7 +4,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --time=05:00:00
-#SBATCH --output=d12-%j.log
+#SBATCH --output=logs/d12regmix/d12-%j.log
 set -e
 source .venv/bin/activate
 export NANOCHAT_BASE_DIR=/scratch/$USER/nanochat OMP_NUM_THREADS=1 PYTHONUNBUFFERED=1
