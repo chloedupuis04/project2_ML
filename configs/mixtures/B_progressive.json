@@ -1,0 +1,32 @@
+{
+  "comment": "B: language-heavy start, converges to A",
+  "schedule": [
+    {
+      "start": 0,
+      "end": 0.1,
+      "sources": {
+        "fineweb": 0.4,
+        "finemath": 0.5,
+        "codeparrot": 0.1
+      }
+    },
+    {
+      "start": 0.1,
+      "end": 0.3,
+      "sources": {
+        "fineweb": 0.25,
+        "finemath": 0.625,
+        "codeparrot": 0.125
+      }
+    },
+    {
+      "start": 0.3,
+      "end": 1,
+      "sources": {
+        "fineweb": 0.15,
+        "finemath": 0.7,
+        "codeparrot": 0.15
+      }
+    }
+  ]
+}

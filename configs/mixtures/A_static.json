@@ -1,0 +1,8 @@
+{
+  "comment": "A: static grid-search reference",
+  "sources": {
+    "fineweb": 0.15,
+    "finemath": 0.7,
+    "codeparrot": 0.15
+  }
+}

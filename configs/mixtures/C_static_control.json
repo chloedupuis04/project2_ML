@@ -1,0 +1,8 @@
+{
+  "comment": "C: static control with the planned average of B",
+  "sources": {
+    "fineweb": 0.195,
+    "finemath": 0.665,
+    "codeparrot": 0.14
+  }
+}
