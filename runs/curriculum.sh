@@ -24,7 +24,8 @@ else
 fi
 
 # Reuse existing datasets and tokenizer
-python -m scripts.prepare_data --config configs/data/curriculum.json  # build everything a config declares
+# python -m scripts.prepare_data --config configs/data/curriculum.json  # build everything a config declares
+python -m scripts.prepare_data --list # data already loaded
 
 # Four controlled experiments
 for EXP in A_static B_progressive C_static_control D_matched
