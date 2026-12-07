@@ -7,12 +7,12 @@ export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-$HOME/.cache/nanochat}"
 
 NPROC="${NPROC:-1}"
 WANDB_RUN="${WANDB_RUN:-dummy}"
-NUM_ITERATIONS="${NUM_ITERATIONS:-1000}"
+NUM_ITERATIONS="${NUM_ITERATIONS:-3000}"
 
 # Use existing Python environment
 source .venv/bin/activate
 
-mkdir -p results/curriculum
+mkdir -p results/curriculum_1
 
 # GPU configuration — same as baseline
 if [ "$NPROC" -gt 1 ]; then
@@ -44,7 +44,7 @@ do
         --mixture=configs/mixtures/${EXP}.json \
         --model-tag=$TAG \
         --run=$WANDB_RUN \
-        2>&1 | tee results/curriculum/${TAG}_pretrain.log
+        2>&1 | tee results/curriculum_1/${TAG}_pretrain.log
 
     # SFT — identical to baseline
     $LAUNCH scripts.chat_sft $SEP \
@@ -55,13 +55,13 @@ do
         --val-every=0 \
         --save-every=25 \
         --run=$WANDB_RUN \
-        2>&1 | tee results/curriculum/${TAG}_sft.log
+        2>&1 | tee results/curriculum_1/${TAG}_sft.log
 
     # EVALUATION — identical to baseline
     $LAUNCH scripts.evaluate $SEP \
         --model sft:$TAG \
-        --output results/curriculum/${TAG}.json \
-        2>&1 | tee results/curriculum/${TAG}_eval.log
+        --output results/curriculum_1/${TAG}.json \
+        2>&1 | tee results/curriculum_1/${TAG}_eval.log
 
     echo "Finished ${EXP}: $(date)"
 done
