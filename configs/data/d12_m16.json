@@ -1,0 +1,6 @@
+{
+  "comment": "Extra FineMath for the d12 run on mixture m16 (80% FineMath of 1.32B tokens)",
+  "pretrain": {
+    "finemath16": {"registry": "finemath", "num_shards": 16}
+  }
+}
