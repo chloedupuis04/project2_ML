@@ -27,12 +27,7 @@ OUT="${OUT:-results/tikmix/test_$(date +%Y%m%d_%H%M%S)_$$}"
 mkdir -p "$OUT"
 exec > >(tee "$OUT/run.log") 2>&1
 
-# Python environment (same setup as baseline.sh).
-command -v uv >/dev/null || { echo 'uv is required; install it before the GPU job.'; exit 1; }
-if [ "$SYNC_ENV" = 1 ]; then
-    [ -d .venv ] || uv venv
-    uv sync --extra gpu
-fi
+# Python environment (uv)
 source .venv/bin/activate
 python -c 'import scipy' || uv pip install scipy
 
