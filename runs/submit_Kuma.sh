@@ -16,4 +16,4 @@ cd "$SLURM_SUBMIT_DIR"
 
 nvidia-smi
 
-bash runs/curriculum.sh
+bash runs/tikmix_test.sh
