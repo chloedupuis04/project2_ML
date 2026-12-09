@@ -5,14 +5,14 @@
 #   -> optional 20-step pretraining smoke test (no SFT, no submission).
 # Run from repository root (do not source this script):
 #   bash runs/tikmix_test.sh
-#   PROXY_TAG=d6_A_static CHECKPOINT=500 bash runs/tikmix_test.sh
+#   PROXY_TAG=d6_A_static CHECKPOINT=1000 bash runs/tikmix_test.sh
 #   DAMPING=10 CG_STEPS=60 bash runs/tikmix_test.sh
 # =============================================================================
 set -euo pipefail
 export OMP_NUM_THREADS=1
 export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-$HOME/.cache/nanochat}"
 PROXY_TAG="${PROXY_TAG:-d6_A_static}"
-CHECKPOINT="${CHECKPOINT:-500}"
+CHECKPOINT="${CHECKPOINT:-1000}"
 STEPS="${STEPS:-3000}"
 DAMPING="${DAMPING:-1.0}"
 CG_STEPS="${CG_STEPS:-30}"
