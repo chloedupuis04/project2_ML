@@ -46,9 +46,9 @@ fi
 python -m scripts.prepare_data --list # data already loaded
 
 # One controlled experiment
-for EXP in Static_opt
+for EXP in Static_opt_vf
 do
-    TAG="d6_opt${EXP}"
+    TAG="d6_${EXP}"
 
     echo "Starting ${EXP}: $(date)"
 
@@ -69,7 +69,7 @@ do
     $LAUNCH scripts.chat_sft $SEP \
         --model-tag=$TAG \
         --output-tag=$TAG \
-        --mixture="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:0" \
+        --mixture="gsm8k:8,mbpp:8,tinygsm:1,smoltalk:0" \
         --device-batch-size=32 \
         --val-every=0 \
         --save-every=250 \
