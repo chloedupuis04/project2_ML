@@ -46,7 +46,7 @@ fi
 python -m scripts.prepare_data --list # data already loaded
 
 # One controlled experiment
-for EXP in static_opt
+for EXP in Static_opt
 do
     TAG="d6_opt${EXP}"
 
