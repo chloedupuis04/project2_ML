@@ -34,7 +34,7 @@ DATA_CONFIG="${DATA_CONFIG:-}"
 SYNC_ENV="${SYNC_ENV:-1}"
 # Set only to reuse a compatible proxy built by this script.
 REUSE_PROXY="${REUSE_PROXY:-0}"
-PACKED_MIXTURE="${PACKED_MIXTURE:-1}"
+PACKED_MIXTURE="${PACKED_MIXTURE:-0}"
 # Space-separated checkpoint steps. Default every second saved checkpoint,
 # excluding the terminal checkpoint; include step 0 via ANALYZE_INITIAL=1.
 CHECKPOINTS="${CHECKPOINTS:-}"
@@ -53,7 +53,7 @@ THRESHOLD="${THRESHOLD:-0.10}"
 MIN_GAIN="${MIN_GAIN:-0.001}"
 MIN_PHASE_STEPS="${MIN_PHASE_STEPS:-$SAVE_EVERY}"
 PARETO="${PARETO:-1}"
-SFT_MIX="${SFT_MIX:-gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1}"
+SFT_MIX="${SFT_MIX:-gsm8k:4,mbpp:8,tinygsm:1,smoltalk:0}"
 SFT_STEPS="${SFT_STEPS:-85}"
 PACKAGE="${PACKAGE:-0}"
 SUBMISSION_DIR="${SUBMISSION_DIR:-submission_${OPT_TAG}}"

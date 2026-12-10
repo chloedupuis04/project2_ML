@@ -5,7 +5,7 @@ import numpy as np
 from scipy.optimize import minimize
 
 
-def optimize(S,prior,alpha=1.,beta=1.,gamma=1.,floor=.01,pareto=True):
+def optimize(S,prior,alpha=1.,beta=1.,gamma=1.,floor=0.0,pareto=True): # optimization objective function
     S=np.asarray(S,dtype=float); prior=np.asarray(prior,dtype=float)
     # Paper Eq. 9 uses row maximum. Absolute max is a sign-safe extension
     # for rows with entirely nonpositive scores.
@@ -26,9 +26,9 @@ def optimize(S,prior,alpha=1.,beta=1.,gamma=1.,floor=.01,pareto=True):
 def main():
     p=argparse.ArgumentParser(); p.add_argument('reports',nargs='+'); p.add_argument('--steps',type=int,required=True); p.add_argument('--output',required=True)
     p.add_argument('--alpha',type=float,default=1); p.add_argument('--beta',type=float,default=1); p.add_argument('--gamma',type=float,default=1)
-    p.add_argument('--floor',type=float,default=.01); p.add_argument('--threshold',type=float,default=.10); p.add_argument('--min-gain',type=float,default=.001); p.add_argument('--min-phase-steps',type=int,default=250); p.add_argument('--no-pareto',action='store_true'); a=p.parse_args()
+    p.add_argument('--floor',type=float,default=0.0); p.add_argument('--threshold',type=float,default=.10); p.add_argument('--min-gain',type=float,default=.001); p.add_argument('--min-phase-steps',type=int,default=250); p.add_argument('--no-pareto',action='store_true'); a=p.parse_args()
     reports=sorted([json.loads(Path(f).read_text()) for f in a.reports],key=lambda r:r['step']); first=reports[0]; names=first['sources']; baseline=np.array([first['prior'][n] for n in names]); current=baseline.copy(); start=0; phases=[]; diagnostics=[]
-    if a.steps<=0 or not 0<a.floor<1/len(names) or a.min_phase_steps<1 or not 0<=a.threshold<=1: raise ValueError('Invalid schedule settings')
+    if a.steps<=0 or not 0<=a.floor<1/len(names) or a.min_phase_steps<1 or not 0<=a.threshold<=1: raise ValueError('Invalid schedule settings')
     seen=set()
     for r in reports:
         t=r['step']; S=np.array(r['S']);

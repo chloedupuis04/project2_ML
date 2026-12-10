@@ -74,7 +74,7 @@ if [ "$SMOKE_TRAIN" = 1 ]; then
     python -m scripts.base_train_tikmix \
         --depth 6 --max-seq-len 1024 --window-pattern L --device-type cuda \
         --num-iterations 20 --batch-size 32 --device-batch-size 8 \
-        --mixture "$OUT/mixture_hessian.json" --packed-mixture \
+        --mixture "$OUT/mixture_hessian.json" \
         --model-tag "$TAG" --save-every 10 --eval-every 10 \
         --eval-tokens 32768 --sample-every -1
 fi

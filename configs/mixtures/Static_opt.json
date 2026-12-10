@@ -1,0 +1,8 @@
+{
+  "comment": "Optimal static mixture for d6, found by grid search and linear regression",
+  "sources": {
+    "fineweb": 0.0,
+    "finemath": 0.70,
+    "codeparrot": 0.30
+  }
+}

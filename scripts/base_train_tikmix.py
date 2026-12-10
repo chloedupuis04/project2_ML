@@ -416,14 +416,19 @@ def read_curriculum(spec, total_steps):
                 math.isclose(begin, previous_end, rel_tol=0, abs_tol=1e-9) and begin < end <= 1.0):
             raise ValueError(f"Phase {i+1}: fractions must be contiguous, increasing and in [0, 1]")
         weights = raw["sources"]
-        if not isinstance(weights, dict) or not weights or any(not math.isfinite(float(w)) or float(w) <= 0 for w in weights.values()):
-            raise ValueError(f"Phase {i+1}: all source weights must be finite and positive")
-        weights = dict(load_mixture(weights)) # standard manifest checks and normalization
+        if (not isinstance(weights, dict) or not weights
+                or any(not math.isfinite(float(w)) or float(w) < 0
+                    for w in weights.values())
+                or not any(float(w) > 0 for w in weights.values())):
+            raise ValueError(
+                f"Phase {i+1}: weights must be finite, nonnegative, and not all zero"
+            )
         if source_names is None:
             source_names = list(weights)
         if set(weights) != set(source_names):
-            raise ValueError("All phases must use the same source names (positive weights)")
-        weights = {name: weights[name] for name in source_names}
+            raise ValueError("All phases must use the same source names (zero weights allowed)")
+        positive = dict(load_mixture(weights))
+        weights = {name: positive.get(name, 0.0) for name in source_names}
         end_step = round(end * total_steps)
         if end_step <= previous_step:
             raise ValueError(f"Phase {i+1} has zero optimizer steps; increase --num-iterations")
