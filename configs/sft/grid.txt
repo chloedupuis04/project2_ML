@@ -1,6 +1,7 @@
 # SFT mixtures for runs/sftsweep.sh: "<id> <mixture>", mixture = source:epochs over built SFT sources.
 # Array task N = N-th non-comment line. Centre = s01 (the baseline SFT without SmolTalk); one change at a time.
 # Phase A (sources of configs/data/regmix.json): rows 1-11. Phase B (configs/data/sft_extra.json): rows 12-15.
+# Phase C (after phase A: more GSM8K and more TinyGSM helped): rows 16-20; c04 needs phase B's data, c05 repeats s06.
 s01 gsm8k:4,mbpp:8,tinygsm:1
 s02 gsm8k:4,mbpp:8,tinygsm:1,smoltalk:0.1
 s03 gsm8k:4,mbpp:8,tinygsm:1,smoltalk:0.25
@@ -16,3 +17,8 @@ s12 gsm8k:4,mbpp:8,tinygsm100k:1
 s13 gsm8k:4,mbpp:8,tinygsm:1,metamathqa:1
 s14 gsm8k:4,mbpp:8,tinygsm:1,magicoder:1
 s15 gsm8k:4,mbpp:8,tinygsm:1,metamathqa:1,magicoder:1
+c01 gsm8k:8,mbpp:8,tinygsm:2
+c02 gsm8k:16,mbpp:8,tinygsm:2
+c03 gsm8k:8,mbpp:8,tinygsm:4
+c04 gsm8k:8,mbpp:8,tinygsm100k:1
+c05 gsm8k:8,mbpp:8,tinygsm:1
