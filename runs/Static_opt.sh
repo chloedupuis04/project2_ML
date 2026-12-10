@@ -61,6 +61,7 @@ do
         --device-batch-size=32 \
         --mixture=configs/mixtures/${EXP}.json \
         --model-tag=$TAG \
+        --save-every=250 \
         --run=$WANDB_RUN \
         2>&1 | tee results/static_opt/${TAG}_pretrain.log
 

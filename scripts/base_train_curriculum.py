@@ -90,6 +90,7 @@ parser.add_argument("--save-every", type=int, default=-1, help="save checkpoints
 # Output
 parser.add_argument("--model-tag", type=str, default=None, help="override model tag for checkpoint directory name")
 args = parser.parse_args()
+print(f"Checkpoint saving interval: {args.save_every}", flush=True)
 # This version is intended for independent, fresh curriculum experiments.
 if args.resume_from_step != -1 or args.init_from is not None:
     parser.error("Curriculum experiments currently require a fresh run (no resume or init-from).")
