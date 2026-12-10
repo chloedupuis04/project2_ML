@@ -1,0 +1,8 @@
+{
+  "comment": "Extra SFT sources for the SFT sweep (phase B, rows 12-15 of configs/sft/grid.txt). New names, so the existing tinygsm (21K) keeps its fingerprint.",
+  "sft": {
+    "tinygsm100k": {"registry": "tinygsm", "max_docs": 100000},
+    "metamathqa":  {"registry": "metamathqa", "max_docs": 50000},
+    "magicoder":   {"registry": "magicoder", "max_docs": 50000}
+  }
+}
