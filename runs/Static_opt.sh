@@ -46,9 +46,9 @@ fi
 python -m scripts.prepare_data --list # data already loaded
 
 # One controlled experiment
-for EXP in Static_opt_vf
+for EXP in Static_opt
 do
-    TAG="d6_${EXP}"
+    TAG="d6_vf_${EXP}"
 
     echo "Starting ${EXP}: $(date)"
 
