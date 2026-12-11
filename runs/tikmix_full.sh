@@ -31,7 +31,6 @@ OUT="${OUT:-results/tikmix/$TAG}"
 STATIC_MIX="${STATIC_MIX:-configs/mixtures/tikmix_static.json}"
 PREPARE_DATA="${PREPARE_DATA:-0}"
 DATA_CONFIG="${DATA_CONFIG:-}"
-SYNC_ENV="${SYNC_ENV:-1}"
 # Set only to reuse a compatible proxy built by this script.
 REUSE_PROXY="${REUSE_PROXY:-0}"
 PACKED_MIXTURE="${PACKED_MIXTURE:-0}"
@@ -61,13 +60,9 @@ mkdir -p "$NANOCHAT_BASE_DIR" "$OUT"
 exec > >(tee -a "$OUT/run.log") 2>&1
 
 # Python environment (as in baseline.sh).
-command -v uv >/dev/null || { echo 'uv is required; install it before the GPU job.'; exit 1; }
-if [ "$SYNC_ENV" = 1 ]; then
-    [ -d .venv ] || uv venv
-    uv sync --extra gpu
-fi
 source .venv/bin/activate
 python -c 'import scipy' || uv pip install scipy
+
 if [ "$NPROC" -gt 1 ]; then
     LAUNCH=(torchrun --standalone --nproc_per_node="$NPROC" -m)
     SEP=(--)
