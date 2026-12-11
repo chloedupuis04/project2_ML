@@ -48,13 +48,13 @@ python -m scripts.prepare_data --list # data already loaded
 # One controlled experiment
 for EXP in Static_opt
 do
-    TAG="d6_vf_${EXP}"
+    TAG="d${DEPTH:-6}_vf_${EXP}"
 
     echo "Starting ${EXP}: $(date)"
 
     # PRETRAINING — curriculum implementation
     $LAUNCH scripts.base_train_curriculum $SEP \
-        --depth=6 \
+        --depth="${DEPTH:-6}" \
         --max-seq-len=1024 \
         --window-pattern=L \
         --num-iterations=$NUM_ITERATIONS \

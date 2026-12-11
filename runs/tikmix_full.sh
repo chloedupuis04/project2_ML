@@ -53,7 +53,7 @@ THRESHOLD="${THRESHOLD:-0.10}"
 MIN_GAIN="${MIN_GAIN:-0.001}"
 MIN_PHASE_STEPS="${MIN_PHASE_STEPS:-$SAVE_EVERY}"
 PARETO="${PARETO:-1}"
-SFT_MIX="${SFT_MIX:-gsm8k:4,mbpp:8,tinygsm:1,smoltalk:0}"
+SFT_MIX="${SFT_MIX:-gsm8k:8,mbpp:8,tinygsm:1,smoltalk:0}"
 SFT_STEPS="${SFT_STEPS:-85}"
 PACKAGE="${PACKAGE:-0}"
 SUBMISSION_DIR="${SUBMISSION_DIR:-submission_${OPT_TAG}}"
@@ -116,7 +116,10 @@ from nanochat.dataset import load_mixture,list_parquet_files
 assert torch.cuda.is_available() and torch.cuda.device_count()>=int(sys.argv[2]), 'Insufficient allocated GPUs'
 root=Path(os.environ['NANOCHAT_BASE_DIR']); assert (root/'tokenizer/tokenizer.pkl').is_file(), 'Missing tokenizer; prepare data first'
 cfg=json.load(open(sys.argv[1])); w=dict(load_mixture(sys.argv[1]))
-assert set(w)=={'fineweb','finemath','codeparrot'}, 'Expected three pretrain domains'
+assert set(w) in (
+    {'finemath', 'codeparrot'},
+    {'fineweb', 'finemath', 'codeparrot'}
+), 'Expected two or three pretrain domains'
 assert all(abs(float(cfg.get('validation_sources',w).get(n,0))-v)<1e-8 for n,v in w.items()), 'Use static mixture as fixed validation mixture'
 for source in w:
     for split in ('train','val'):
@@ -167,7 +170,12 @@ for t in [*map(int,sys.argv[7:]),steps]:
     assert m['batch_size']==batch and m['user_config']['num_iterations']==steps, 'Proxy horizon mismatch'
     assert bool(m.get('packed_mixture',False))==bool(packed), 'Proxy loader mismatch'
     assert all(set(m[k])==set(weights) and all(abs(m[k][n]-v)<1e-8 for n,v in weights.items()) for k in ('mixture','validation_mixture')), 'Proxy mixture mismatch'
-    assert len(m['mixture_schedule'])==1, 'Proxy must be static'
+    if 'mixture_schedule' in m:
+        assert len(m['mixture_schedule']) == 1, 'Proxy must be static'
+    elif 'curriculum' in m:
+        assert len(m['curriculum']['phases']) == 1, 'Proxy must be static'
+    else:
+        raise AssertionError('Missing proxy schedule metadata')
 PY
 
 # -----------------------------------------------------------------------------
