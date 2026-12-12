@@ -22,3 +22,10 @@ c02 gsm8k:16,mbpp:8,tinygsm:2
 c03 gsm8k:8,mbpp:8,tinygsm:4
 c04 gsm8k:8,mbpp:8,tinygsm100k:1
 c05 gsm8k:8,mbpp:8,tinygsm:1
+# Phase D (shorter answers for arithmetic): rows 21-25. g01/g02 = s06 and g03/g04 = c04 with half of the GSM8K
+# passes replaced by its 1-2 step problems (gsm8k_short, configs/data/sft_extra.json); c06 repeats c04.
+g01 gsm8k:4,gsm8k_short:12,mbpp:8,tinygsm:1
+g02 gsm8k:4,gsm8k_short:12,mbpp:8,tinygsm:1
+g03 gsm8k:4,gsm8k_short:12,mbpp:8,tinygsm100k:1
+g04 gsm8k:4,gsm8k_short:12,mbpp:8,tinygsm100k:1
+c06 gsm8k:8,mbpp:8,tinygsm100k:1

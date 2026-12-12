@@ -3,6 +3,7 @@
   "sft": {
     "tinygsm100k": {"registry": "tinygsm", "max_docs": 100000},
     "metamathqa":  {"registry": "metamathqa", "max_docs": 50000},
-    "magicoder":   {"registry": "magicoder", "max_docs": 50000}
+    "magicoder":   {"registry": "magicoder", "max_docs": 50000},
+    "gsm8k_short": {"registry": "gsm8k", "filter": "my_filters:gsm8k_short"}
   }
 }
