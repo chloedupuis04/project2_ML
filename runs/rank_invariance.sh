@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 #SBATCH --account=cs-433
@@ -7,7 +6,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --time=03:00:00
-#SBATCH --array=1,3,7,14,16,23%4 #we select this point 
+#SBATCH --array=1,3,7,14,16,23%4
 #SBATCH --output=logs/rank_invariance/mix-%A_%a.log
 
 # Rank invariance experiment:
@@ -21,9 +20,9 @@ export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-/scratch/$USER/nanochat}"
 NPROC="${NPROC:-1}"
 ROW="${ROW:-$SLURM_ARRAY_TASK_ID}"
 
-DEPTH=12
-ITERATIONS=1908
-BATCH_SIZE=256
+DEPTH="${DEPTH:-12}"
+ITERATIONS="${ITERATIONS:-1908}"
+BATCH_SIZE="${BATCH_SIZE:-256}"
 
 RESULTS_DIR=results/rank_invariance
 
@@ -42,7 +41,7 @@ fi
 # Read the mixture from Adrien's CSV
 IFS=, read -r ID W M C <<< "$(sed -n "$((ROW + 1))p" configs/mixtures/regmix.csv)"
 
-TAG=d12_500M_$ID
+TAG=d${DEPTH}_${ITERATIONS}steps_$ID
 SFT_TAG=${TAG}_bsft
 
 # 1. Pretraining
@@ -61,7 +60,7 @@ $LAUNCH scripts.chat_sft $SEP \
     --mixture="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1" \
     --device-batch-size=8 \
     --val-every=0 \
-    --save-every=25
+    --save-every=0
 
 # 3. Evaluation
 $LAUNCH scripts.evaluate $SEP \
