@@ -29,7 +29,8 @@ ROW="${ROW:-$SLURM_ARRAY_TASK_ID}"     # which mixture: row of regmix.csv (1 = m
 IFS=, read -r ID W M C <<< "$(sed -n "$((ROW + 1))p" configs/mixtures/regmix.csv)"
 [ -n "$C" ] || { echo "no row $ROW in configs/mixtures/regmix.csv"; exit 1; }
 TAG=d10_$ID                            # tag of the base and SFT checkpoints
-mkdir -p results
+OUT=results/d10_proxies/sft_baseline
+mkdir -p "$OUT"
 
 # Python environment: installed once on the login node (uv sync --frozen --extra gpu)
 source .venv/bin/activate
@@ -54,5 +55,5 @@ $LAUNCH scripts.chat_sft $SEP \
     --val-every=0
 
 # -----------------------------------------------------------------------------
-# Evaluate (official solver, greedy); results/<id>_d10.json is what scripts.regmix --suffix _d10 reads
-$LAUNCH scripts.evaluate $SEP --model sft:$TAG --output results/${ID}_d10.json --save-outputs results/${ID}_d10_outputs.jsonl
+# Evaluate (official solver, greedy); <id>_d10.json is what scripts.regmix --suffix _d10 reads
+$LAUNCH scripts.evaluate $SEP --model sft:$TAG --output $OUT/${ID}_d10.json --save-outputs $OUT/${ID}_d10_outputs.jsonl

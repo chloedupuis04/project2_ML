@@ -33,7 +33,8 @@ case "$ROW" in
     *) echo "no row $ROW"; exit 1 ;;
 esac
 TAG=d12full_$ID                        # tag of the base and SFT checkpoints, and of the results
-mkdir -p results
+OUT=results/d12_full_budget
+mkdir -p "$OUT"
 
 # Python environment: installed once on the login node (uv sync --frozen --extra gpu)
 source .venv/bin/activate
@@ -59,4 +60,4 @@ $LAUNCH scripts.chat_sft $SEP \
 
 # -----------------------------------------------------------------------------
 # Evaluate (official solver, greedy) + budget report: C_total must stay within B
-$LAUNCH scripts.evaluate $SEP --model sft:$TAG --output results/${TAG}.json --save-outputs results/${TAG}_outputs.jsonl
+$LAUNCH scripts.evaluate $SEP --model sft:$TAG --output $OUT/${TAG}.json --save-outputs $OUT/${TAG}_outputs.jsonl

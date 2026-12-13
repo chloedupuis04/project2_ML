@@ -33,7 +33,8 @@ SFT_MIX="${SFT_MIX:-gsm8k:8,mbpp:8,tinygsm100k:1}"   # SFT recipe (default: c04,
 SFT_SUFFIX="${SFT_SUFFIX:-_c04}"                     # names the SFT checkpoint and the results
 TAG=d10_$ID                            # base checkpoint, made by runs/d10mixtures.sh (only read here)
 SFT_TAG=$TAG$SFT_SUFFIX                # SFT checkpoint
-mkdir -p results
+OUT=results/d10_proxies/sft$SFT_SUFFIX
+mkdir -p "$OUT"
 
 # Python environment: installed once on the login node (uv sync --frozen --extra gpu)
 source .venv/bin/activate
@@ -50,5 +51,5 @@ $LAUNCH scripts.chat_sft $SEP \
     --val-every=0
 
 # -----------------------------------------------------------------------------
-# Evaluate (official solver, greedy); results/<id>_d10_c04.json is what scripts.regmix --suffix _d10_c04 reads
-$LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output results/${ID}_d10${SFT_SUFFIX}.json --save-outputs results/${ID}_d10${SFT_SUFFIX}_outputs.jsonl
+# Evaluate (official solver, greedy); <id>_d10_c04.json is what scripts.regmix --suffix _d10_c04 reads
+$LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output $OUT/${ID}_d10${SFT_SUFFIX}.json --save-outputs $OUT/${ID}_d10${SFT_SUFFIX}_outputs.jsonl

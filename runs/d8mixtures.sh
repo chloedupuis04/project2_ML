@@ -29,7 +29,11 @@ NPROC="${NPROC:-1}"
 ROW="${ROW:-$SLURM_ARRAY_TASK_ID}"     # which mixture: row of regmix.csv (1 = m01)
 SKIP_PRETRAIN="${SKIP_PRETRAIN:-}"     # set to 1 to reuse the existing base checkpoint d8_<id>
 SFT_SUFFIX="${SFT_SUFFIX:-}"           # added to the SFT checkpoint and results names, e.g. _bsft
-mkdir -p results
+case "$SFT_SUFFIX" in                     # one results folder per SFT
+    ""|_bsft) OUT=results/d8_proxies/sft_baseline; SFT_SUFFIX=_bsft ;;
+    *)        OUT=results/d8_proxies/sft$SFT_SUFFIX ;;
+esac
+mkdir -p "$OUT"
 
 # Python environment: installed once on the login node (uv sync --frozen --extra gpu)
 source .venv/bin/activate
@@ -63,4 +67,4 @@ $LAUNCH scripts.chat_sft $SEP \
 
 # -----------------------------------------------------------------------------
 # Evaluate on the validation suite (greedy decoding) + budget report; keep every answer for error analysis
-$LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output results/$ID$SFT_SUFFIX.json --save-outputs results/$ID${SFT_SUFFIX}_outputs.jsonl
+$LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output $OUT/$ID$SFT_SUFFIX.json --save-outputs $OUT/$ID${SFT_SUFFIX}_outputs.jsonl

@@ -13,11 +13,11 @@ Differences with the paper, because we have ~17 proxies instead of 512:
     validation loss), not a pretraining loss
   - uncertainty: bootstrap over the proxy runs, to see how stable the optimum is
 
-    python -m scripts.regmix                                   # score, old SFT results (results/mXX.json)
-    python -m scripts.regmix --suffix _bsft                    # results with the baseline SFT (results/mXX_bsft.json)
+    python -m scripts.regmix                                   # d8, SFT without SmolTalk (first 17 runs only)
+    python -m scripts.regmix --suffix _bsft                    # d8, baseline SFT (also: _d10, _d10_c04)
     python -m scripts.regmix --target sft_bpb                  # SFT validation bpb, read from logs/d8mixtures
     python -m scripts.regmix --target math --cap codeparrot:0.3
-    python -m scripts.regmix --suffix _bsft --cap codeparrot:0.3 --plot results/regmix_bsft.png
+    python -m scripts.regmix --suffix _bsft --cap codeparrot:0.3 --plot results/figures/regmix_d8.pdf
 Exploration only: it reads results and logs, trains nothing, costs no budget.
 """
 
@@ -35,7 +35,7 @@ TARGETS = ["score", "math", "code", "sft_bpb"] + SUBSETS
 
 parser = argparse.ArgumentParser(description="RegMix regression over the d8 proxy runs")
 parser.add_argument("--mixtures", default="configs/mixtures/regmix.csv", help="csv: id, then one weight column per source")
-parser.add_argument("--results", default="results", help="directory of the evaluation json files (<id><suffix>.json)")
+parser.add_argument("--results", default="", help="directory of the evaluation json files (<id><suffix>.json); default: the folder of the suffix")
 parser.add_argument("--logs", default="logs/d8mixtures", help="directory of the run logs (for --target sft_bpb)")
 parser.add_argument("--suffix", default="", help="results of an SFT variant, e.g. _bsft")
 parser.add_argument("--target", default="score", choices=TARGETS)
@@ -47,6 +47,9 @@ parser.add_argument("--compare", default="m16", help="a proxy id to compare with
 parser.add_argument("--seed", type=int, default=0)
 parser.add_argument("--plot", default="", help="save a ternary heatmap of the fitted surface and the measured runs (png path)")
 args = parser.parse_args()
+FOLDERS = {"": "d8_proxies/sft_no_smoltalk", "_bsft": "d8_proxies/sft_baseline",
+           "_d10": "d10_proxies/sft_baseline", "_d10_c04": "d10_proxies/sft_c04"}
+args.results = args.results or os.path.join("results", FOLDERS.get(args.suffix, ""))
 rng = np.random.default_rng(args.seed)
 
 # -----------------------------------------------------------------------------

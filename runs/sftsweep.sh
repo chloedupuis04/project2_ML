@@ -29,7 +29,12 @@ ROW="${ROW:-$SLURM_ARRAY_TASK_ID}"     # N-th non-comment line of the grid
 read -r ID MIX <<< "$(grep -v '^#' configs/sft/grid.txt | sed -n "${ROW}p")"
 [ -n "$MIX" ] || { echo "no row $ROW in configs/sft/grid.txt"; exit 1; }
 SFT_TAG=${TAG}_$ID                     # tag of the SFT checkpoint and of the results
-mkdir -p results
+case "$TAG" in                          # results folder of the base checkpoint
+    d12full*) OUT=results/d12_full_budget ;;
+    d14full*) OUT=results/d14_full_budget ;;
+    *)        OUT=results/d12_short_sft_sweep ;;
+esac
+mkdir -p "$OUT"
 
 # Python environment: installed once on the login node (uv sync --frozen --extra gpu)
 source .venv/bin/activate
@@ -47,4 +52,4 @@ $LAUNCH scripts.chat_sft $SEP \
 
 # -----------------------------------------------------------------------------
 # Evaluate on the validation suite (greedy decoding) + budget report; keep every answer for error analysis
-$LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output results/${SFT_TAG}.json --save-outputs results/${SFT_TAG}_outputs.jsonl
+$LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output $OUT/${SFT_TAG}.json --save-outputs $OUT/${SFT_TAG}_outputs.jsonl

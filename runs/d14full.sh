@@ -11,8 +11,8 @@
 #   pretrain d14 (164M scaling params) on 2.59B tokens (4936 steps x 512 x 1024 = 15.8 tokens/param, ~2.95e18 FLOPs)
 #   on 0% FineWeb / 70% FineMath / 30% CodeParrot   (python -m scripts.plan_budget --depth 14 --fill)
 #   ->  SFT twice from the same base checkpoint:
-#         baseline SFT  -> results/d14full_opt.json      (compare with d12full_opt:     24.02)
-#         c04 SFT       -> results/d14full_opt_c04.json  (compare with d12full_opt_c04: 25.56)
+#         baseline SFT  -> results/d14_full_budget/d14full_opt.json      (compare with d12full_opt:     24.02)
+#         c04 SFT       -> results/d14_full_budget/d14full_opt_c04.json  (compare with d12full_opt_c04: 25.56)
 #
 # Question: with B fixed, is a bigger model on fewer tokens better than d12 at 34.8 tokens/param?
 # d14 sits in the compute-optimal range (12-20 tokens/param) and repeats the data less
@@ -30,7 +30,8 @@ NPROC="${NPROC:-1}"
 TAG=d14full_opt                        # tag of the base checkpoint
 MIX="fineweb:0,finemath16:0.7,codeparrot:0.3"   # capped optimum (confirmed with c04: 0/0.73/0.27)
 SKIP_PRETRAIN="${SKIP_PRETRAIN:-}"     # set to 1 to reuse the existing base checkpoint
-mkdir -p results
+OUT=results/d14_full_budget
+mkdir -p "$OUT"
 
 # Python environment: installed once on the login node (uv sync --frozen --extra gpu)
 source .venv/bin/activate
@@ -55,7 +56,7 @@ $LAUNCH scripts.chat_sft $SEP \
     --mixture="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1" \
     --device-batch-size=8 \
     --val-every=0
-$LAUNCH scripts.evaluate $SEP --model sft:$TAG --output results/${TAG}.json --save-outputs results/${TAG}_outputs.jsonl
+$LAUNCH scripts.evaluate $SEP --model sft:$TAG --output $OUT/${TAG}.json --save-outputs $OUT/${TAG}_outputs.jsonl
 
 # -----------------------------------------------------------------------------
 # SFT 2: c04, the best recipe of the SFT sweep (row 19 of configs/sft/grid.txt), from the same base checkpoint
@@ -64,4 +65,4 @@ $LAUNCH scripts.chat_sft $SEP \
     --mixture="gsm8k:8,mbpp:8,tinygsm100k:1" \
     --device-batch-size=8 \
     --val-every=0
-$LAUNCH scripts.evaluate $SEP --model sft:${TAG}_c04 --output results/${TAG}_c04.json --save-outputs results/${TAG}_c04_outputs.jsonl
+$LAUNCH scripts.evaluate $SEP --model sft:${TAG}_c04 --output $OUT/${TAG}_c04.json --save-outputs $OUT/${TAG}_c04_outputs.jsonl

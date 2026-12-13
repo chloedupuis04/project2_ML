@@ -67,7 +67,7 @@ $LAUNCH scripts.chat_sft $SEP \
 
 # -----------------------------------------------------------------------------
 # Evaluate on the validation suite (greedy decoding) + full budget report
-$LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output results/${SFT_TAG}.json
+$LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output results/baseline/${SFT_TAG}.json
 
 # Package it like a submission (then fill in submission/data_card.json)
 python -m scripts.make_submission --model sft:$SFT_TAG --runner runs/baseline.sh --out submission_baseline
