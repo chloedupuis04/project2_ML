@@ -205,3 +205,59 @@ order = np.argsort(sign * y)[::-1]
 print(f"\nMeasured, best first:")
 for i in order:
     print(f"  {ids[i]:>4s}  " + " ".join(f"{v:.2f}" for v in W[i]) + f"   {y[i]:7.{prec}f}   predicted {predict(W[i]):7.{prec}f}")
+
+# -----------------------------------------------------------------------------
+# Plot: ternary heatmap (3 sources only), one column wide. Background = fitted model, dots = measured runs, same scale.
+
+if args.plot and k == 3:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import matplotlib.tri as mtri
+    plt.rcParams.update({"font.family": "serif", "font.size": 8, "pdf.fonttype": 42})
+
+    h = np.sqrt(3) / 2
+    corners = np.array([[0.0, 0.0], [1.0, 0.0], [0.5, h]])  # sources[0], sources[1], sources[2]
+    xy = lambda M: np.einsum("ij,jk->ik", np.atleast_2d(M), corners)
+    g = 150
+    grid = np.array([(i / g, j / g, (g - i - j) / g) for i in range(g + 1) for j in range(g + 1 - i)])
+    surface = model(grid)
+    vmin, vmax = min(surface.min(), y.min()), max(surface.max(), y.max())
+    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("blues", ["#eaf3fc", "#9cc5ee", "#4a90d9", "#1f5fa8", "#0c2f5c"])
+    cmap = cmap.reversed() if sign < 0 else cmap
+    P, D, o = xy(grid), xy(W), xy(opt)[0]
+
+    def line(a, t, **kw):
+        """Line where source a has share t."""
+        b, c = [s for s in range(3) if s != a]
+        e = np.zeros((2, 3)); e[:, a] = t; e[0, b] = 1 - t; e[1, c] = 1 - t
+        ax.plot(*xy(e).T, **kw)
+
+    fig, ax = plt.subplots(figsize=(3.5, 3.1))
+    im = ax.tripcolor(mtri.Triangulation(P[:, 0], P[:, 1]), surface, shading="gouraud", cmap=cmap, vmin=vmin, vmax=vmax, rasterized=True)
+    for t in (0.2, 0.4, 0.6, 0.8):
+        for a in range(3):
+            line(a, t, color="white", lw=0.5, alpha=0.5)
+    ax.plot(*np.vstack([corners, corners[:1]]).T, color="#333333", lw=0.8)
+    for a in np.where(caps < 1)[0]:
+        line(a, caps[a], color="#c8321e", ls="--", lw=1.1, label=f"{sources[a]} cap ({caps[a]:.0%})")
+    ax.scatter(D[:, 0], D[:, 1], c=y, cmap=cmap, vmin=vmin, vmax=vmax, s=30, edgecolors="white", linewidths=0.9, zorder=3)
+    ax.scatter(D[:, 0], D[:, 1], s=40, facecolors="none", edgecolors="#333333", linewidths=0.5, zorder=3, label="measured proxies")
+    ax.scatter(*o, marker="*", s=170, color="#c8321e", edgecolors="white", linewidths=0.9, zorder=5, clip_on=False, label="predicted optimum")
+    # tick labels: share of sources[1] along the bottom, of sources[2] on the right, of sources[0] on the left
+    for t in (0.2, 0.4, 0.6, 0.8):
+        kw = dict(fontsize=6, color="#555555")
+        ax.text(*(xy([1 - t, t, 0])[0] + [0, -0.04]), f"{t:.0%}", ha="center", va="top", **kw)
+        ax.text(*(xy([0, 1 - t, t])[0] + [0.045, 0.005]), f"{t:.0%}", ha="left", va="center", **kw)
+        ax.text(*(xy([t, 0, 1 - t])[0] + [-0.04, 0.005]), f"{t:.0%}", ha="right", va="center", **kw)
+    names = {"fineweb": "FineWeb", "finemath": "FineMath", "codeparrot": "CodeParrot"}
+    for (cx, cy), s, dy, va in zip(corners, sources, (-0.095, -0.095, 0.04), ("top", "top", "bottom")):
+        ax.text(cx, cy + dy, names.get(s, s), ha="center", va=va, fontsize=8, weight="bold")
+    ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-0.08, 1.1); ax.set_ylim(-0.17, 0.95)
+    for text in ax.legend(loc="upper center", bbox_to_anchor=(0.58, 0.0), ncol=3, fontsize=6.5, frameon=False, handletextpad=0.4, columnspacing=1.2).get_texts():
+        text.set_text(text.get_text().replace("codeparrot", "CodeParrot"))
+    cb = fig.colorbar(im, ax=ax, shrink=0.75, pad=0.03, aspect=22)
+    cb.set_label("validation score (%)" if args.target == "score" else args.target, fontsize=7); cb.ax.tick_params(labelsize=6.5); cb.outline.set_linewidth(0.5)
+    os.makedirs(os.path.dirname(args.plot) or ".", exist_ok=True)
+    fig.savefig(args.plot, dpi=300, bbox_inches="tight")
+    print(f"\nplot saved to {args.plot}")
