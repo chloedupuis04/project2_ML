@@ -29,3 +29,6 @@ g02 gsm8k:4,gsm8k_short:12,mbpp:8,tinygsm:1
 g03 gsm8k:4,gsm8k_short:12,mbpp:8,tinygsm100k:1
 g04 gsm8k:4,gsm8k_short:12,mbpp:8,tinygsm100k:1
 c06 gsm8k:8,mbpp:8,tinygsm100k:1
+# Phase E (d14 full budget): r01 repeats s09, r02 repeats s02 (repeat the two best d14 recipes before choosing)
+r01 gsm8k:4,mbpp:8,tinygsm:0.5
+r02 gsm8k:4,mbpp:8,tinygsm:1,smoltalk:0.1
