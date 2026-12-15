@@ -1,0 +1,56 @@
+{
+  "gsm8k": {
+    "examples": 7100,
+    "total_tokens": 1260993,
+    "supervised_tokens": 740907,
+    "mean_tokens": 177.60464788732395
+  },
+  "mbpp": {
+    "examples": 446,
+    "total_tokens": 71360,
+    "supervised_tokens": 43184,
+    "mean_tokens": 160.0
+  },
+  "tinygsm100k": {
+    "examples": 100000,
+    "total_tokens": 24255330,
+    "supervised_tokens": 17254111,
+    "mean_tokens": 242.5533
+  },
+  "gsm8k_easy": {
+    "examples": 2541,
+    "total_tokens": 337615,
+    "supervised_tokens": 185699,
+    "mean_tokens": 132.86698150334513
+  },
+  "mbpp_easy": {
+    "examples": 205,
+    "total_tokens": 24864,
+    "supervised_tokens": 10792,
+    "mean_tokens": 121.28780487804877
+  },
+  "tinygsm_easy": {
+    "examples": 100000,
+    "total_tokens": 19472417,
+    "supervised_tokens": 13416836,
+    "mean_tokens": 194.72417
+  },
+  "gsm8k_moderate": {
+    "examples": 4571,
+    "total_tokens": 674640,
+    "supervised_tokens": 379820,
+    "mean_tokens": 147.59133668781448
+  },
+  "mbpp_moderate": {
+    "examples": 296,
+    "total_tokens": 38366,
+    "supervised_tokens": 19122,
+    "mean_tokens": 129.61486486486487
+  },
+  "tinygsm_moderate": {
+    "examples": 100000,
+    "total_tokens": 21894111,
+    "supervised_tokens": 15365480,
+    "mean_tokens": 218.94111
+  }
+}

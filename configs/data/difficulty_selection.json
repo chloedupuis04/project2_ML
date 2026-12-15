@@ -1,0 +1,30 @@
+{
+  "sft": {
+    "gsm8k_easy": {
+      "registry": "gsm8k",
+      "filter": "difficulty_filters:gsm8k_easy"
+    },
+    "mbpp_easy": {
+      "registry": "mbpp",
+      "filter": "difficulty_filters:mbpp_easy"
+    },
+    "tinygsm_easy": {
+      "registry": "tinygsm",
+      "max_docs": 100000,
+      "filter": "difficulty_filters:tinygsm_easy"
+    },
+    "gsm8k_moderate": {
+      "registry": "gsm8k",
+      "filter": "difficulty_filters:gsm8k_moderate"
+    },
+    "mbpp_moderate": {
+      "registry": "mbpp",
+      "filter": "difficulty_filters:mbpp_moderate"
+    },
+    "tinygsm_moderate": {
+      "registry": "tinygsm",
+      "max_docs": 100000,
+      "filter": "difficulty_filters:tinygsm_moderate"
+    }
+  }
+}

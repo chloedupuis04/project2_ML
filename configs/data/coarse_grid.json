@@ -1,0 +1,15 @@
+{
+    "comment": "Additional datasets for the full-budget architecture grid search",
+    "pretrain": {
+        "finemath16": {
+            "registry": "finemath",
+            "num_shards": 16
+        }
+    },
+    "sft": {
+        "tinygsm100k": {
+            "registry": "tinygsm",
+            "max_docs": 100000
+        }
+    }
+}
