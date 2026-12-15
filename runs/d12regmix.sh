@@ -29,7 +29,8 @@ TAG="${TAG:-d12_m16}"                  # tag of the base checkpoint
 MIX="${MIX:-fineweb:0.1,finemath16:0.8,codeparrot:0.1}"   # pretraining mixture (token shares)
 SFT_TAG="${SFT_TAG:-$TAG}"             # tag of the SFT checkpoint
 SKIP_PRETRAIN="${SKIP_PRETRAIN:-}"     # set to 1 to reuse an existing base checkpoint $TAG
-mkdir -p "$NANOCHAT_BASE_DIR" results
+OUT=results/d12_short
+mkdir -p "$NANOCHAT_BASE_DIR" "$OUT"
 
 # Python environment: installed once on the login node (uv sync --frozen --extra gpu)
 source .venv/bin/activate
@@ -64,4 +65,4 @@ $LAUNCH scripts.chat_sft $SEP \
 
 # -----------------------------------------------------------------------------
 # Evaluate on the validation suite (greedy decoding) + budget report; keep every answer for error analysis
-$LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output results/${SFT_TAG}.json --save-outputs results/${SFT_TAG}_outputs.jsonl
+$LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output $OUT/${SFT_TAG}.json --save-outputs $OUT/${SFT_TAG}_outputs.jsonl

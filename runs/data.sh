@@ -10,6 +10,7 @@
 #
 #   configs/data/regmix.json: FineWeb (4 shards), FineMath (8), CodeParrot (10, all) + GSM8K, MBPP, TinyGSM, SmolTalk
 #   configs/data/d12_m16.json: finemath16 (16 shards of FineMath) for the d12 run
+#   configs/data/sft_extra.json: TinyGSM (100K), MetaMathQA (50K), Magicoder (50K) for the SFT sweep (phase B)
 #
 # Every source goes through the standard pipeline (dedup + decontamination + manifests). Sources already
 # built are skipped, and files already downloaded are not fetched again.
@@ -30,6 +31,7 @@ source .venv/bin/activate
 # Data, built with the standard pipeline, 7 workers (8 CPUs per GPU on Kuma's L40S)
 python -m scripts.prepare_data --config configs/data/regmix.json --num-workers 7
 python -m scripts.prepare_data --config configs/data/d12_m16.json --num-workers 7
+python -m scripts.prepare_data --config configs/data/sft_extra.json --num-workers 7
 
 # -----------------------------------------------------------------------------
 # Tokenizer: the fixed one, copied from the repository (runs/experiment.sh will run scripts.tok_train instead)
