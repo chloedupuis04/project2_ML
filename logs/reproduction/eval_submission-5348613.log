@@ -1,0 +1,26 @@
+2026-12-16 10:27:32,432 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-16 10:27:32,435 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from submission/policy with step 16
+2026-12-16 10:27:34,276 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: submission/policy | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 70.31% | 13s
+  [512/638] running accuracy 45.90% | 31s
+  [638/638] running accuracy 39.18% | 43s
+================================================================================
+              code/mbpp_easy:   5.49%  (n=91)
+            code/python_math:  27.00%  (n=200)
+             math/arithmetic:  87.50%  (n=200)
+             math/gsm8k_easy:  10.88%  (n=147)
+                 family code:  16.25%
+                 family math:  49.19%
+                 FINAL SCORE:  32.72
+--------------------------------------------------------------------------------
+      inference tokens: mean 167 / max 627 per problem (allowance 16,384; inference FLOPs, not charged: 5.61e+10 per problem)
+            C_pretrain: 2.949e+18 FLOPs ( 98.30% of budget)
+                 C_SFT: 9.559e+15 FLOPs (  0.32% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 2.959e+18 FLOPs ( 98.62% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 43s

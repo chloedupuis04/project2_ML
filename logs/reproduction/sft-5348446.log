@@ -1,0 +1,172 @@
+Autodetected device type: cuda
+2026-12-16 09:49:23,998 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+COMPUTE_DTYPE: torch.bfloat16 (auto-detected: CUDA SM 89 (bf16 supported))
+GPU: NVIDIA L40S | Peak FLOPS (BF16): 3.62e+14
+WARNING: Flash Attention 3 not available, using PyTorch SDPA fallback. Training will be less efficient.
+2026-12-16 09:49:24,000 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/cdupuis/nanochat_repro_5343483/base_checkpoints/d14full_opt with step 4936
+2026-12-16 09:49:25,857 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+Parent checkpoint training compute: 2.949e+18 FLOPs (98.3% of budget)
+Inherited max_seq_len=1024 from pretrained checkpoint
+Using device_batch_size=8
+Inherited batch_size=512 from pretrained checkpoint
+Inherited embedding_lr=0.3 from pretrained checkpoint
+Inherited unembedding_lr=0.008 from pretrained checkpoint
+Inherited matrix_lr=0.02 from pretrained checkpoint
+Tokens / micro-batch / rank: 8 x 1024 = 8,192
+Tokens / micro-batch: 8,192
+Total batch size 524,288 => gradient accumulation steps: 64
+Scaling the LR for the AdamW parameters ∝1/√(896/768) = 0.925820
+2026-12-16 09:49:29,289 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading optimizer state from /scratch/cdupuis/nanochat_repro_5343483/base_checkpoints/d14full_opt/optim_004936_rank0.pt
+Loaded optimizer state from pretrained checkpoint (momentum buffers only, LRs reset)
+Training mixture: 42,468 rows: gsm8k x4 (7,100 rows), mbpp x8 (446 rows), tinygsm x0.5 (21,000 rows)
+Held-out val mixture (for val bpb): 896 rows
+Validation suite: 400 problems from data/val
+Step 00000 | Validation bpb: 0.4893
+step 00001 (6.23%) | loss: 1.215874 | lrm: 1.00 | dt: 39049.60ms | tok/sec: 13,426 | mfu: 4.23 | epoch: 1 | total time: 0.00m
+step 00002 (12.53%) | loss: 1.313162 | lrm: 1.00 | dt: 5024.49ms | tok/sec: 104,346 | mfu: 32.85 | epoch: 1 | total time: 0.00m
+step 00003 (18.89%) | loss: 1.269946 | lrm: 1.00 | dt: 5031.36ms | tok/sec: 104,204 | mfu: 32.80 | epoch: 1 | total time: 0.00m
+step 00004 (25.02%) | loss: 1.215699 | lrm: 1.00 | dt: 5044.02ms | tok/sec: 103,942 | mfu: 32.72 | epoch: 1 | total time: 0.00m
+step 00005 (31.31%) | loss: 1.146818 | lrm: 1.00 | dt: 5041.70ms | tok/sec: 103,990 | mfu: 32.74 | epoch: 1 | total time: 0.00m
+step 00006 (37.50%) | loss: 1.065178 | lrm: 1.00 | dt: 5046.38ms | tok/sec: 103,893 | mfu: 32.70 | epoch: 1 | total time: 0.00m
+step 00007 (43.76%) | loss: 0.999926 | lrm: 1.00 | dt: 5057.87ms | tok/sec: 103,657 | mfu: 32.63 | epoch: 1 | total time: 0.00m
+step 00008 (50.04%) | loss: 0.950429 | lrm: 1.00 | dt: 5058.08ms | tok/sec: 103,653 | mfu: 32.63 | epoch: 1 | total time: 0.00m
+step 00009 (56.27%) | loss: 0.893215 | lrm: 0.87 | dt: 5062.95ms | tok/sec: 103,553 | mfu: 32.60 | epoch: 1 | total time: 0.00m
+step 00010 (62.56%) | loss: 0.836858 | lrm: 0.75 | dt: 5067.10ms | tok/sec: 103,469 | mfu: 32.57 | epoch: 1 | total time: 0.00m
+step 00011 (68.85%) | loss: 0.787901 | lrm: 0.62 | dt: 5076.48ms | tok/sec: 103,277 | mfu: 32.51 | epoch: 1 | total time: 0.08m
+step 00012 (75.14%) | loss: 0.734054 | lrm: 0.50 | dt: 5079.35ms | tok/sec: 103,219 | mfu: 32.49 | epoch: 1 | total time: 0.17m
+step 00013 (81.44%) | loss: 0.685948 | lrm: 0.37 | dt: 5078.39ms | tok/sec: 103,238 | mfu: 32.50 | epoch: 1 | total time: 0.25m
+step 00014 (87.69%) | loss: 0.651171 | lrm: 0.25 | dt: 5077.73ms | tok/sec: 103,252 | mfu: 32.50 | epoch: 1 | total time: 0.34m
+step 00015 (93.92%) | loss: 0.615582 | lrm: 0.12 | dt: 5080.32ms | tok/sec: 103,199 | mfu: 32.49 | epoch: 1 | total time: 0.42m
+step 00016 (100.00%) | loss: 0.576975 | lrm: 0.00 | dt: 5085.71ms | tok/sec: 103,090 | mfu: 32.45 | epoch: 2 | total time: 0.51m
+Step 00016 | Validation bpb: 0.2355
+  [256/400] running accuracy 17.97% | 22s
+  [400/400] running accuracy 17.75% | 34s
+Step 00016 | validation suite:
+              code/mbpp_easy:   4.84%  (n=62)
+            code/python_math:  16.80%  (n=125)
+             math/arithmetic:  29.84%  (n=124)
+             math/gsm8k_easy:  11.24%  (n=89)
+                 family code:  10.82%
+                 family math:  20.54%
+                 FINAL SCORE:  15.68
+2026-12-16 09:52:59,589 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved model parameters to: /scratch/cdupuis/nanochat_repro_5343483/chatsft_checkpoints/d14full_opt_r02/model_000016.pt
+2026-12-16 09:52:59,590 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved metadata to: /scratch/cdupuis/nanochat_repro_5343483/chatsft_checkpoints/d14full_opt_r02/meta_000016.json
+2026-12-16 09:53:00,503 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /scratch/cdupuis/nanochat_repro_5343483/chatsft_checkpoints/d14full_opt_r02/optim_000016_rank0.pt
+Peak memory usage: 12739.71MiB
+Total training time: 0.51m
+Minimum validation bpb: 0.2355
+Training FLOPs of this run: 9.559e+15 | cumulative incl. parents: 2.959e+18
+Autodetected device type: cuda
+2026-12-16 09:53:08,390 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-16 09:53:08,390 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/cdupuis/nanochat_repro_5343483/chatsft_checkpoints/d14full_opt_r02 with step 16
+2026-12-16 09:53:08,857 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+Model: sft:d14full_opt_r02 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 26.95% | 18s
+  [512/638] running accuracy 20.70% | 40s
+  [638/638] running accuracy 18.50% | 71s
+================================================================================
+              code/mbpp_easy:   4.40%  (n=91)
+            code/python_math:  18.00%  (n=200)
+             math/arithmetic:  31.00%  (n=200)
+             math/gsm8k_easy:  10.88%  (n=147)
+                 family code:  11.20%
+                 family math:  20.94%
+                 FINAL SCORE:  16.07
+--------------------------------------------------------------------------------
+      inference tokens: mean 264 / max 648 per problem (allowance 16,384; inference FLOPs, not charged: 8.95e+10 per problem)
+            C_pretrain: 2.949e+18 FLOPs ( 98.30% of budget)
+                 C_SFT: 9.559e+15 FLOPs (  0.32% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 2.959e+18 FLOPs ( 98.62% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 71s
+Wrote /scratch/cdupuis/nanochat_repro_5343483/results/d14full_opt_r02.json
+Wrote /scratch/cdupuis/nanochat_repro_5343483/results/d14full_opt_r02_outputs.jsonl
+Autodetected device type: cuda
+2026-12-16 09:54:29,050 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+COMPUTE_DTYPE: torch.bfloat16 (auto-detected: CUDA SM 89 (bf16 supported))
+GPU: NVIDIA L40S | Peak FLOPS (BF16): 3.62e+14
+WARNING: Flash Attention 3 not available, using PyTorch SDPA fallback. Training will be less efficient.
+2026-12-16 09:54:29,051 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/cdupuis/nanochat_repro_5343483/base_checkpoints/d14full_opt with step 4936
+2026-12-16 09:54:29,571 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+Parent checkpoint training compute: 2.949e+18 FLOPs (98.3% of budget)
+Inherited max_seq_len=1024 from pretrained checkpoint
+Using device_batch_size=8
+Inherited batch_size=512 from pretrained checkpoint
+Inherited embedding_lr=0.3 from pretrained checkpoint
+Inherited unembedding_lr=0.008 from pretrained checkpoint
+Inherited matrix_lr=0.02 from pretrained checkpoint
+Tokens / micro-batch / rank: 8 x 1024 = 8,192
+Tokens / micro-batch: 8,192
+Total batch size 524,288 => gradient accumulation steps: 64
+Scaling the LR for the AdamW parameters ∝1/√(896/768) = 0.925820
+2026-12-16 09:54:30,796 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading optimizer state from /scratch/cdupuis/nanochat_repro_5343483/base_checkpoints/d14full_opt/optim_004936_rank0.pt
+Loaded optimizer state from pretrained checkpoint (momentum buffers only, LRs reset)
+Training mixture: 42,468 rows: gsm8k x4 (7,100 rows), mbpp x8 (446 rows), tinygsm x0.5 (21,000 rows)
+Held-out val mixture (for val bpb): 896 rows
+Validation suite: 400 problems from data/val
+Step 00000 | Validation bpb: 0.4893
+step 00001 (6.23%) | loss: 1.215874 | lrm: 1.00 | dt: 7368.07ms | tok/sec: 71,156 | mfu: 22.40 | epoch: 1 | total time: 0.00m
+step 00002 (12.53%) | loss: 1.313120 | lrm: 1.00 | dt: 5039.22ms | tok/sec: 104,041 | mfu: 32.75 | epoch: 1 | total time: 0.00m
+step 00003 (18.89%) | loss: 1.270192 | lrm: 1.00 | dt: 5055.72ms | tok/sec: 103,702 | mfu: 32.64 | epoch: 1 | total time: 0.00m
+step 00004 (25.02%) | loss: 1.216198 | lrm: 1.00 | dt: 5060.61ms | tok/sec: 103,601 | mfu: 32.61 | epoch: 1 | total time: 0.00m
+step 00005 (31.31%) | loss: 1.147349 | lrm: 1.00 | dt: 5058.12ms | tok/sec: 103,652 | mfu: 32.63 | epoch: 1 | total time: 0.00m
+step 00006 (37.50%) | loss: 1.065635 | lrm: 1.00 | dt: 5068.39ms | tok/sec: 103,442 | mfu: 32.56 | epoch: 1 | total time: 0.00m
+step 00007 (43.76%) | loss: 1.000297 | lrm: 1.00 | dt: 5078.88ms | tok/sec: 103,229 | mfu: 32.50 | epoch: 1 | total time: 0.00m
+step 00008 (50.04%) | loss: 0.950834 | lrm: 1.00 | dt: 5074.25ms | tok/sec: 103,323 | mfu: 32.53 | epoch: 1 | total time: 0.00m
+step 00009 (56.27%) | loss: 0.893496 | lrm: 0.87 | dt: 5080.55ms | tok/sec: 103,195 | mfu: 32.48 | epoch: 1 | total time: 0.00m
+step 00010 (62.56%) | loss: 0.837180 | lrm: 0.75 | dt: 5088.90ms | tok/sec: 103,025 | mfu: 32.43 | epoch: 1 | total time: 0.00m
+step 00011 (68.85%) | loss: 0.788134 | lrm: 0.62 | dt: 5097.04ms | tok/sec: 102,861 | mfu: 32.38 | epoch: 1 | total time: 0.08m
+step 00012 (75.14%) | loss: 0.734293 | lrm: 0.50 | dt: 5097.42ms | tok/sec: 102,853 | mfu: 32.38 | epoch: 1 | total time: 0.17m
+step 00013 (81.44%) | loss: 0.686186 | lrm: 0.37 | dt: 5098.01ms | tok/sec: 102,841 | mfu: 32.37 | epoch: 1 | total time: 0.25m
+step 00014 (87.69%) | loss: 0.651410 | lrm: 0.25 | dt: 5095.61ms | tok/sec: 102,890 | mfu: 32.39 | epoch: 1 | total time: 0.34m
+step 00015 (93.92%) | loss: 0.615791 | lrm: 0.12 | dt: 5096.50ms | tok/sec: 102,872 | mfu: 32.38 | epoch: 1 | total time: 0.42m
+step 00016 (100.00%) | loss: 0.577204 | lrm: 0.00 | dt: 5098.58ms | tok/sec: 102,830 | mfu: 32.37 | epoch: 2 | total time: 0.51m
+Step 00016 | Validation bpb: 0.2355
+  [256/400] running accuracy 17.97% | 22s
+  [400/400] running accuracy 17.25% | 35s
+Step 00016 | validation suite:
+              code/mbpp_easy:   3.23%  (n=62)
+            code/python_math:  17.60%  (n=125)
+             math/arithmetic:  28.23%  (n=124)
+             math/gsm8k_easy:  11.24%  (n=89)
+                 family code:  10.41%
+                 family math:  19.73%
+                 FINAL SCORE:  15.07
+2026-12-16 09:57:09,598 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved model parameters to: /scratch/cdupuis/nanochat_repro_5343483/chatsft_checkpoints/d14full_opt_r03/model_000016.pt
+2026-12-16 09:57:09,600 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved metadata to: /scratch/cdupuis/nanochat_repro_5343483/chatsft_checkpoints/d14full_opt_r03/meta_000016.json
+2026-12-16 09:57:10,511 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /scratch/cdupuis/nanochat_repro_5343483/chatsft_checkpoints/d14full_opt_r03/optim_000016_rank0.pt
+Peak memory usage: 12739.71MiB
+Total training time: 0.51m
+Minimum validation bpb: 0.2355
+Training FLOPs of this run: 9.559e+15 | cumulative incl. parents: 2.959e+18
+Autodetected device type: cuda
+2026-12-16 09:57:14,907 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-16 09:57:14,907 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/cdupuis/nanochat_repro_5343483/chatsft_checkpoints/d14full_opt_r03 with step 16
+2026-12-16 09:57:15,410 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+Model: sft:d14full_opt_r03 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 25.78% | 18s
+  [512/638] running accuracy 20.70% | 41s
+  [638/638] running accuracy 18.97% | 55s
+================================================================================
+              code/mbpp_easy:   5.49%  (n=91)
+            code/python_math:  21.00%  (n=200)
+             math/arithmetic:  30.00%  (n=200)
+             math/gsm8k_easy:   9.52%  (n=147)
+                 family code:  13.25%
+                 family math:  19.76%
+                 FINAL SCORE:  16.50
+--------------------------------------------------------------------------------
+      inference tokens: mean 265 / max 648 per problem (allowance 16,384; inference FLOPs, not charged: 8.97e+10 per problem)
+            C_pretrain: 2.949e+18 FLOPs ( 98.30% of budget)
+                 C_SFT: 9.559e+15 FLOPs (  0.32% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 2.959e+18 FLOPs ( 98.62% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 55s
+Wrote /scratch/cdupuis/nanochat_repro_5343483/results/d14full_opt_r03.json
+Wrote /scratch/cdupuis/nanochat_repro_5343483/results/d14full_opt_r03_outputs.jsonl
