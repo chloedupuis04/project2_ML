@@ -1,5 +1,7 @@
 # Dynamic data mixtures — experiment handover
 
+AI was used to formulate this final tikmix handout.
+
 This directory documents the three TiKMiX-inspired experiment campaigns for
 the compute-limited language model project. Read them in order:
 
