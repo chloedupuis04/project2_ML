@@ -4,6 +4,7 @@ EPFL – CS-433 Machine Learning, Project 2 (2026)
 
 **Authors:** Chloé Dupuis, Adrien Perrini and Lise Gillin
 
+AI was used to formulate this readme 
 ## 1. Project Overview
 
 In this project, we investigate how training data composition
@@ -440,6 +441,17 @@ The corresponding logs are available in:
 
 We retain these scripts and logs to ensure transparency regarding
 the reproducibility of our results.
+
+### Model checkpoint availability
+
+The original submission package was generated and successfully
+evaluated before the submission deadline.
+
+Due to maintenance of the EPFL Kuma cluster, we are currently
+unable to retrieve the package. Subject to approval from the
+teaching team, it will be made available in the
+[GitHub Releases](https://github.com/chloedupuis04/project2_ML/releases)
+section as soon as access is restored.
 
 ## 8. Authors and Acknowledgments
 
