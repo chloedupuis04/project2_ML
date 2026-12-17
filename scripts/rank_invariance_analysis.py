@@ -16,6 +16,16 @@ configs = {
     "d12 - 1.32B": "results/rank_invariance/d12_5040steps_{m}_bsft.json",
 }
 
+plt.rcParams.update({
+    "font.family": "serif",
+    "font.size": 9,
+    "axes.labelsize": 10,
+    "xtick.labelsize": 9,
+    "ytick.labelsize": 9,
+    "legend.fontsize": 8,
+    "pdf.fonttype": 42
+})
+
 # Collect evaluation scores
 scores = {}
 
@@ -79,27 +89,37 @@ print("\nSpearman correlation matrix:")
 print(R)
 
 # Plot correlation matrix
-fig, ax = plt.subplots(figsize=(7, 6))
+fig, ax = plt.subplots(figsize=(3.5, 2.8))
 
 im = ax.imshow(R, cmap="coolwarm", vmin=-1, vmax=1)
 
-ax.set_xticks(range(n), labels=completed, rotation=30)
-ax.set_yticks(range(n), labels=completed)
+labels = [c.replace(" - ", "\n") for c in completed]
+
+ax.set_xticks(range(n), labels=labels)
+ax.set_yticks(range(n), labels=labels)
 
 for i in range(n):
     for j in range(n):
-        ax.text(j, i, f"{R[i, j]:.2f}",
-                ha="center", va="center")
+        ax.text(
+            j, i, f"{R[i, j]:.2f}",
+            ha="center",
+            va="center",
+            fontsize=10,
+            color="white" if abs(R[i, j]) > 0.8 else "black"
+        )
 
-fig.colorbar(im, ax=ax, label="Spearman correlation")
-ax.set_title("Rank invariance across model configurations")
+cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+cbar.set_label("Spearman correlation", fontsize=9)
+cbar.ax.tick_params(labelsize=8)
 
-plt.tight_layout()
+fig.tight_layout()
 
 output = Path("results/rank_invariance")
 output.mkdir(parents=True, exist_ok=True)
 
-plt.savefig(output / "spearman_correlation.png", dpi=300)
+fig.savefig(output / "spearman_correlation.pdf",
+            bbox_inches="tight", pad_inches=0.02)
+
 plt.close()
 # ==========================================
 # Optimal mixture transferability
@@ -162,19 +182,27 @@ if valid_configs:
     x = np.arange(len(valid_configs))
     width = 0.35
 
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, ax = plt.subplots(figsize=(3.5, 2.6))
 
     ax.bar(x - width / 2, best_scores, width,
-           label="Best observed mixture")
+           label="Best observed")
 
     ax.bar(x + width / 2, opt_scores, width,
-           label="RegMix predicted optimum")
+           label="RegMix optimum")
 
-    ax.set_xticks(x, valid_configs, rotation=20)
+    labels = [c.replace(" - ", "\n") for c in valid_configs]
+
+    ax.set_xticks(x, labels)
     ax.set_ylabel("Validation score (%)")
-    ax.set_title("Optimal mixture transferability")
-    ax.legend()
+    ax.set_ylim(0, 23)
 
-    plt.tight_layout()
-    plt.savefig(output / "optimality_gap.png", dpi=300)
+    ax.legend(loc="upper left", frameon=False)
+
+    ax.spines[["top", "right"]].set_visible(False)
+
+    fig.tight_layout()
+
+    fig.savefig(output / "optimality_gap.pdf",
+                bbox_inches="tight", pad_inches=0.02)
+
     plt.close()

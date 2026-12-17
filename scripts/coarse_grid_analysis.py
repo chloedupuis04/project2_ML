@@ -18,6 +18,15 @@ subsets = {
     "code/python_math": [],
     "code/mbpp_easy": [],
 }
+plt.rcParams.update({
+    "font.family": "serif",
+    "font.size": 9,
+    "axes.labelsize": 10,
+    "xtick.labelsize": 9,
+    "ytick.labelsize": 9,
+    "legend.fontsize": 8,
+    "pdf.fonttype": 42
+})
 
 # Extract results
 print(
@@ -61,61 +70,50 @@ print(f"Score: {scores[best_idx]:.2f}%")
 print(f"All models within budget: {all(within_budget)}")
 
 # Figure 1: Final score versus depth
-plt.figure(figsize=(7, 4.5))
+fig, ax = plt.subplots(figsize=(3.5, 2.6))
 
-plt.plot(depths, scores, "o-", label="Validation score")
+ax.plot(
+    depths, scores, "o-",
+    color="tab:blue",
+    markersize=4,
+    linewidth=1.5
+)
 
-plt.scatter(
+ax.scatter(
     depths[best_idx],
     scores[best_idx],
     marker="*",
-    s=180,
-    label="Best observed configuration"
+    s=100,
+    color="tab:blue",
+    zorder=5
 )
 
 for n, score in zip(depths, scores):
-    plt.annotate(
+    ax.annotate(
         f"{score:.2f}%",
         (n, score),
         xytext=(0, 8),
         textcoords="offset points",
-        ha="center"
+        ha="center",
+        fontsize=9
     )
 
-plt.xlabel("Model depth")
-plt.ylabel("Validation score (%)")
-plt.xticks(depths)
-plt.ylim(14, 30)
-plt.grid(alpha=0.3)
-plt.legend()
-plt.tight_layout()
+ax.set_xlabel("Model depth")
+ax.set_ylabel("Validation score (%)")
+ax.set_xticks(depths)
+ax.set_ylim(14, 30)
+ax.set_xlim(7, 21)
 
-plt.savefig(
-    RESULTS_DIR / "score_vs_depth.png",
-    dpi=300
+ax.grid(alpha=0.2)
+ax.spines[["top", "right"]].set_visible(False)
+
+fig.tight_layout()
+
+fig.savefig(
+    RESULTS_DIR / "score_vs_depth.pdf",
+    bbox_inches="tight",
+    pad_inches=0.02
 )
+
 plt.close()
 
-# Figure 2: Individual benchmark accuracies
-plt.figure(figsize=(7, 4.5))
-
-for name, accuracies in subsets.items():
-    plt.plot(
-        depths,
-        accuracies,
-        "o-",
-        label=name.split("/")[-1]
-    )
-
-plt.xlabel("Model depth")
-plt.ylabel("Accuracy (%)")
-plt.xticks(depths)
-plt.grid(alpha=0.3)
-plt.legend()
-plt.tight_layout()
-
-plt.savefig(
-    RESULTS_DIR / "benchmark_vs_depth.png",
-    dpi=300
-)
-plt.close()
