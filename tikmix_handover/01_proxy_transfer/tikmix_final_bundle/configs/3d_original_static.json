@@ -1,0 +1,19 @@
+{
+  "comment": "Static control for original failed dynamic schedule",
+  "schedule": [
+    {
+      "start": 0.0,
+      "end": 1.0,
+      "sources": {
+        "fineweb": 0.27901768119671666,
+        "finemath": 0.2671381499633307,
+        "codeparrot": 0.45384416883995254
+      }
+    }
+  ],
+  "validation_sources": {
+    "fineweb": 0.1,
+    "finemath": 0.7,
+    "codeparrot": 0.2
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "comment": "Final offline TiKMiX-inspired ablation; fixed checkpoint intervals, no strict Pareto constraint",
+  "schedule": [
+    {
+      "start": 0.0,
+      "end": 0.100104821802935,
+      "sources": {
+        "fineweb": 0.1,
+        "finemath": 0.7,
+        "codeparrot": 0.2
+      }
+    },
+    {
+      "start": 0.100104821802935,
+      "end": 0.500524109014675,
+      "sources": {
+        "fineweb": 0.09518918218601956,
+        "finemath": 0.5500000000000002,
+        "codeparrot": 0.3548108178139803
+      }
+    },
+    {
+      "start": 0.500524109014675,
+      "end": 0.700733752620545,
+      "sources": {
+        "fineweb": 0.11108909878268707,
+        "finemath": 0.5500000000000002,
+        "codeparrot": 0.3389109012173129
+      }
+    },
+    {
+      "start": 0.700733752620545,
+      "end": 1.0,
+      "sources": {
+        "fineweb": 0.09901826457948958,
+        "finemath": 0.55,
+        "codeparrot": 0.3509817354205104
+      }
+    }
+  ],
+  "validation_sources": {
+    "fineweb": 0.1,
+    "finemath": 0.7,
+    "codeparrot": 0.2
+  }
+}

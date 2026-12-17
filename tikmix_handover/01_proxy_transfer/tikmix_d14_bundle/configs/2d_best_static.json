@@ -1,0 +1,17 @@
+{
+  "comment": "Static control matched to scheduled step-weighted average of 2d_free_init (d8, 1908 steps)",
+  "schedule": [
+    {
+      "start": 0.0,
+      "end": 1.0,
+      "sources": {
+        "finemath": 0.5132645403839976,
+        "codeparrot": 0.48673545961600245
+      }
+    }
+  ],
+  "validation_sources": {
+    "finemath": 0.7,
+    "codeparrot": 0.3
+  }
+}

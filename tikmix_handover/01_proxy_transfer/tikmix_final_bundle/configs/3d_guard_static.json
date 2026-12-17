@@ -1,0 +1,19 @@
+{
+  "comment": "Static control for guarded dynamic schedule",
+  "schedule": [
+    {
+      "start": 0.0,
+      "end": 1.0,
+      "sources": {
+        "fineweb": 0.10000000000000157,
+        "finemath": 0.5650157232704403,
+        "codeparrot": 0.33498427672955816
+      }
+    }
+  ],
+  "validation_sources": {
+    "fineweb": 0.1,
+    "finemath": 0.7,
+    "codeparrot": 0.2
+  }
+}
