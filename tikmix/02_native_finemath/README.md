@@ -27,19 +27,31 @@ data-cursor resumption is approximate.
 
 ## Results
 
-| Model | Original final score | SFT 8:8:1 / 31-step rerun |
-|---|---:|---:|
-| A | 14.41% | 12.25% |
-| B | 7.59% | 12.81% |
-| C | 10.90% | 10.41% |
-| D | 13.28% | 13.28% |
-| Static | 8.64% | Not completed |
+| Model | Original score (638 problems) | 31-step SFT (638 problems) | 31-step SFT (400 problems) |
+|-------|------------------------------:|--------------------------:|--------------------------:|
+| A     | 14.41% | 12.25% | 11.06% |
+| B     | 7.59%  | 12.81% | 12.82% |
+| C     | 10.90% | 10.41% | 10.29% |
+| D     | 13.28% | 13.28% | 13.23% |
+| Static| 8.64%  | Unavailable | 12.42% |
 
-The original SFT used GSM8K:8, MBPP:8, TinyGSM:1, requested 85 steps but
-completed 31. Later reruns tested different recipes and corrected the LR
-decay horizon. The 4:8:0.5 recipe with a 16-step horizon produced 9.92%
-for the static control; neither that nor separate optimizer and microbatch
-diagnostics resolved the poor arithmetic accuracy.
+All configurations in this table use the SFT mixture
+gsm8k:8, mbpp:8, tinygsm:1, smoltalk:0.
+
+The original runs requested 85 SFT iterations but
+effectively completed 31. The reruns corrected the
+learning-rate horizon to 31 iterations.
+
+The static rerun completed its internal validation
+on 400 problems, but no official evaluation on
+638 problems was retrieved.
+
+The 400-problem results are available in the individual
+run.log files of d14_sft_decay_results.tar.gz.
+
+An additional static experiment using gsm8k:4,
+mbpp:8, tinygsm:0.5 and a 16-step SFT horizon
+achieved 9.92% on the 638-problem validation suite.
 
 A and B have nearly the same final pretraining BPB (0.6991 and 0.6988)
 but scores differ by 6.82 percentage points. All these lineages, including
