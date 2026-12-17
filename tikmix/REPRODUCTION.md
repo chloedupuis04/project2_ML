@@ -1,6 +1,6 @@
 # Replaying an experiment in isolation
 
-The handover itself belongs entirely under `tikmix_handover/`. Adding it to
+The handover itself belongs entirely under `tikmix/`. Adding it to
 Git does not change any of the project's original training or evaluation files.
 
 The historical launchers are preserved instead of rewriting their paths or
@@ -13,9 +13,9 @@ submits jobs, installs dependencies, or deletes any data.
 Run from the main project repository:
 
 ```bash
-python tikmix_handover/prepare_replay.py proxy ../tikmix_proxy_replay
-python tikmix_handover/prepare_replay.py native ../tikmix_native_replay --revision aa15f29c322dbe01a583aca30cabfc52882a20b8
-python tikmix_handover/prepare_replay.py fm16 ../tikmix_fm16_replay
+python tikmix/prepare_replay.py proxy ../tikmix_proxy_replay
+python tikmix/prepare_replay.py native ../tikmix_native_replay --revision aa15f29c322dbe01a583aca30cabfc52882a20b8
+python tikmix/prepare_replay.py fm16 ../tikmix_fm16_replay
 ```
 
 Choose only the campaign you need. For exact historical reproduction, select

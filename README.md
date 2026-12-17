@@ -4,6 +4,7 @@ EPFL – CS-433 Machine Learning, Project 2 (2026)
 
 **Authors:** Chloé Dupuis, Adrien Perrini and Lise Gillin
 
+AI was used to formulate this readme 
 ## 1. Project Overview
 
 In this project, we investigate how training data composition
@@ -94,6 +95,7 @@ The repository is organized as follows:
 | `solvers/` | Official evaluation solver. |
 | `tasks/` | Dataset and evaluation task definitions. |
 | `tokenizer/` | Tokenizer files. |
+| `tikmix/` | Dynamic pretraining mixture experiments, configurations, results and reproduction instructions. |
 | `difficulty_filters.py` | Custom filters used for exploratory difficulty-based SFT experiments. |
 | `my_filters.py` | Custom data selection filters used during SFT mixture experiments. |
 | `README_framework.md` | Original documentation of the provided framework. |
@@ -352,18 +354,27 @@ score of 32.72% and is used for the final submission.
 
 ### 6.6 Dynamic Mixture Optimization
 
-In addition to static pretraining mixtures, we investigate
-whether dynamically adapting the data mixture during training
-can improve downstream performance.
+We also investigate whether dynamically adapting the pretraining
+data mixture during training can improve downstream performance.
 
-We consider two approaches:
+The implementation, configurations, evaluation results and
+reproduction instructions are organized in the `tikmix/` directory.
 
-- A heuristic training schedule.
-- An influence-based approach that updates the mixture
-  according to the estimated contribution of each data source.
+| Directory | Description |
+|---|---|
+| `tikmix/01_proxy_transfer/` | Offline mixture optimization using d8 proxies and transfer to d14 models. |
+| `tikmix/02_native_finemath/` | Native dynamic mixture optimization on d14 models using FineMath. |
+| `tikmix/03_native_finemath16/` | Follow-up experiments using FineMath-16 to match the data used in our static experiments. |
 
-We compare these approaches with static mixtures to assess
-the benefits and limitations of dynamic data mixture optimization.
+For detailed experimental configurations and reproduction
+instructions, see:
+
+- [Dynamic mixture experiments](tikmix/README.md)
+- [Reproduction instructions](tikmix/REPRODUCTION.md)
+
+The final FineMath-16 experiments could not be fully verified
+before submission due to maintenance of the Kuma cluster.
+
 
 ### 6.7 Additional Exploratory Experiments
 
@@ -430,6 +441,17 @@ The corresponding logs are available in:
 
 We retain these scripts and logs to ensure transparency regarding
 the reproducibility of our results.
+
+### Model checkpoint availability
+
+The original submission package was generated and successfully
+evaluated before the submission deadline.
+
+Due to maintenance of the EPFL Kuma cluster, we are currently
+unable to retrieve the package. Subject to approval from the
+teaching team, it will be made available in the
+[GitHub Releases](https://github.com/chloedupuis04/project2_ML/releases)
+section as soon as access is restored.
 
 ## 8. Authors and Acknowledgments
 
