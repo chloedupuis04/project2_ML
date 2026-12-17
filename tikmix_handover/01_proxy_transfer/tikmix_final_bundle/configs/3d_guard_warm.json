@@ -1,0 +1,64 @@
+{
+  "comment": "Final offline TiKMiX-inspired ablation; fixed checkpoint intervals, no strict Pareto constraint",
+  "schedule": [
+    {
+      "start": 0.0,
+      "end": 0.100104821802935,
+      "sources": {
+        "fineweb": 0.1,
+        "finemath": 0.7,
+        "codeparrot": 0.2
+      }
+    },
+    {
+      "start": 0.100104821802935,
+      "end": 0.300314465408805,
+      "sources": {
+        "fineweb": 0.08861886093918812,
+        "finemath": 0.5499999999999999,
+        "codeparrot": 0.36138113906081204
+      }
+    },
+    {
+      "start": 0.300314465408805,
+      "end": 0.500524109014675,
+      "sources": {
+        "fineweb": 0.1250557455536742,
+        "finemath": 0.55,
+        "codeparrot": 0.3249442544463258
+      }
+    },
+    {
+      "start": 0.500524109014675,
+      "end": 0.700733752620545,
+      "sources": {
+        "fineweb": 0.10404485654094839,
+        "finemath": 0.55,
+        "codeparrot": 0.3459551434590515
+      }
+    },
+    {
+      "start": 0.700733752620545,
+      "end": 0.9009433962264151,
+      "sources": {
+        "fineweb": 0.09232484172956289,
+        "finemath": 0.55,
+        "codeparrot": 0.3576751582704371
+      }
+    },
+    {
+      "start": 0.9009433962264151,
+      "end": 1.0,
+      "sources": {
+        "fineweb": 0.07969881259467872,
+        "finemath": 0.55,
+        "codeparrot": 0.37030118740532125
+      }
+    }
+  ],
+  "validation_sources": {
+    "fineweb": 0.1,
+    "finemath": 0.7,
+    "codeparrot": 0.2
+  }
+}

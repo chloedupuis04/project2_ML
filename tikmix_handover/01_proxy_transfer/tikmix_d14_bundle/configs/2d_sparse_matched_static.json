@@ -1,0 +1,17 @@
+{
+  "comment": "Matched to sparse transfer after rounding phase boundaries to 4936 steps",
+  "schedule": [
+    {
+      "start": 0.0,
+      "end": 1.0,
+      "sources": {
+        "finemath": 0.6052940930094416,
+        "codeparrot": 0.39470590699055835
+      }
+    }
+  ],
+  "validation_sources": {
+    "finemath": 0.7,
+    "codeparrot": 0.3
+  }
+}

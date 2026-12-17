@@ -1,0 +1,429 @@
+[
+  {
+    "id": "2d_free_init",
+    "phases": 6,
+    "fineweb": 0,
+    "finemath": 0.5132645403839976,
+    "codeparrot": 0.48673545961600245,
+    "notes": "Unconstrained reference including initialization",
+    "details": {
+      "objective": -2.009194166789699,
+      "prior_objective": -1.784646396657823,
+      "parameters": {
+        "init": true,
+        "sparse": false,
+        "guard": false,
+        "cap_only": false,
+        "matched": false,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 0,
+        "web_cap": 0.1,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "2d_free_warm",
+    "phases": 6,
+    "fineweb": 0,
+    "finemath": 0.5568263547861806,
+    "codeparrot": 0.4431736452138193,
+    "notes": "Static first 191 steps; otherwise free",
+    "details": {
+      "objective": -1.8036359434719864,
+      "prior_objective": -1.632752167202874,
+      "parameters": {
+        "init": false,
+        "sparse": false,
+        "guard": false,
+        "cap_only": false,
+        "matched": false,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 0,
+        "web_cap": 0.1,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "2d_guard_warm",
+    "phases": 6,
+    "fineweb": 0,
+    "finemath": 0.6102099294905158,
+    "codeparrot": 0.3897900705094842,
+    "notes": "Warmup, prior penalty, math bounds, web caps if applicable",
+    "details": {
+      "objective": -1.7097249092014128,
+      "prior_objective": -1.632752167202874,
+      "parameters": {
+        "init": false,
+        "sparse": false,
+        "guard": true,
+        "cap_only": false,
+        "matched": false,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 2.0,
+        "web_cap": 0.1,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "2d_guard_static",
+    "phases": 1,
+    "fineweb": 0,
+    "finemath": 0.6102099294905158,
+    "codeparrot": 0.3897900705094842,
+    "notes": "Matched static control for guard_warm",
+    "details": {}
+  },
+  {
+    "id": "2d_guard_mean",
+    "phases": 6,
+    "fineweb": 0,
+    "finemath": 0.6999999999999866,
+    "codeparrot": 0.3000000000000135,
+    "notes": "Same as guard_warm, exact original scheduled average",
+    "details": {
+      "objective": -1.647301140512868,
+      "prior_objective": -1.632752167202874,
+      "parameters": {
+        "init": false,
+        "sparse": false,
+        "guard": true,
+        "cap_only": false,
+        "matched": true,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 2.0,
+        "web_cap": 0.1,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "2d_guard_sparse",
+    "phases": 4,
+    "fineweb": 0,
+    "finemath": 0.6053058823834249,
+    "codeparrot": 0.39469411761657514,
+    "notes": "Same as guard_warm, three influence checkpoints",
+    "details": {
+      "objective": -1.6244618204003927,
+      "prior_objective": -1.531858127272314,
+      "parameters": {
+        "init": false,
+        "sparse": true,
+        "guard": true,
+        "cap_only": false,
+        "matched": false,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 2.0,
+        "web_cap": 0.1,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "2d_guard_coeff",
+    "phases": 6,
+    "fineweb": 0,
+    "finemath": 0.6704080777323566,
+    "codeparrot": 0.3295919222676434,
+    "notes": "Same as guard_warm, alternative objective coefficients",
+    "details": {
+      "objective": -2.413625886891013,
+      "prior_objective": -2.3930842525257865,
+      "parameters": {
+        "init": false,
+        "sparse": false,
+        "guard": true,
+        "cap_only": false,
+        "matched": false,
+        "alpha": 0.5,
+        "beta": 2.0,
+        "gamma": 0.1,
+        "delta": 2.0,
+        "web_cap": 0.1,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "2d_guard_relax",
+    "phases": 6,
+    "fineweb": 0,
+    "finemath": 0.6208366106287024,
+    "codeparrot": 0.3791633893712976,
+    "notes": "Guarded warmup with relaxed Pareto vs fixed reference",
+    "details": {
+      "objective": -1.703699051061167,
+      "prior_objective": -1.632752167202874,
+      "parameters": {
+        "init": false,
+        "sparse": false,
+        "guard": true,
+        "cap_only": false,
+        "matched": false,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 2.0,
+        "web_cap": 0.1,
+        "epsilon": 0.1
+      }
+    }
+  },
+  {
+    "id": "3d_free_init",
+    "phases": 6,
+    "fineweb": 0.268656914258158,
+    "finemath": 0.23460934018895807,
+    "codeparrot": 0.4967337455528839,
+    "notes": "Unconstrained reference including initialization",
+    "details": {
+      "objective": -2.277065990883928,
+      "prior_objective": -1.7207913618160198,
+      "parameters": {
+        "init": true,
+        "sparse": false,
+        "guard": false,
+        "cap_only": false,
+        "matched": false,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 0,
+        "web_cap": 0.1,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "3d_free_warm",
+    "phases": 6,
+    "fineweb": 0.2663323469455769,
+    "finemath": 0.2874218652017849,
+    "codeparrot": 0.44624578785263813,
+    "notes": "Static first 191 steps; otherwise free",
+    "details": {
+      "objective": -2.052220658844808,
+      "prior_objective": -1.5654676952957467,
+      "parameters": {
+        "init": false,
+        "sparse": false,
+        "guard": false,
+        "cap_only": false,
+        "matched": false,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 0,
+        "web_cap": 0.1,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "3d_guard_warm",
+    "phases": 6,
+    "fineweb": 0.10000000000000157,
+    "finemath": 0.5650157232704403,
+    "codeparrot": 0.33498427672955816,
+    "notes": "Warmup, prior penalty, math bounds, web caps if applicable",
+    "details": {
+      "objective": -1.7205104456060831,
+      "prior_objective": -1.5654676952957467,
+      "parameters": {
+        "init": false,
+        "sparse": false,
+        "guard": true,
+        "cap_only": false,
+        "matched": false,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 2.0,
+        "web_cap": 0.1,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "3d_guard_static",
+    "phases": 1,
+    "fineweb": 0.10000000000000157,
+    "finemath": 0.5650157232704403,
+    "codeparrot": 0.33498427672955816,
+    "notes": "Matched static control for guard_warm",
+    "details": {}
+  },
+  {
+    "id": "3d_guard_mean",
+    "phases": 6,
+    "fineweb": 0.09999999999999991,
+    "finemath": 0.7000000000000031,
+    "codeparrot": 0.199999999999997,
+    "notes": "Same as guard_warm, exact original scheduled average",
+    "details": {
+      "objective": -1.568080710166221,
+      "prior_objective": -1.5654676952957467,
+      "parameters": {
+        "init": false,
+        "sparse": false,
+        "guard": true,
+        "cap_only": false,
+        "matched": true,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 2.0,
+        "web_cap": 0.1,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "3d_guard_sparse",
+    "phases": 4,
+    "fineweb": 0.09999999999999683,
+    "finemath": 0.5650157232704404,
+    "codeparrot": 0.3349842767295628,
+    "notes": "Same as guard_warm, three influence checkpoints",
+    "details": {
+      "objective": -1.7179530692924612,
+      "prior_objective": -1.5644480287097,
+      "parameters": {
+        "init": false,
+        "sparse": true,
+        "guard": true,
+        "cap_only": false,
+        "matched": false,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 2.0,
+        "web_cap": 0.1,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "3d_guard_coeff",
+    "phases": 6,
+    "fineweb": 0.08975046101499658,
+    "finemath": 0.617140422201775,
+    "codeparrot": 0.2931091167832284,
+    "notes": "Same as guard_warm, alternative objective coefficients",
+    "details": {
+      "objective": -2.105627516473349,
+      "prior_objective": -2.04872917263591,
+      "parameters": {
+        "init": false,
+        "sparse": false,
+        "guard": true,
+        "cap_only": false,
+        "matched": false,
+        "alpha": 0.5,
+        "beta": 2.0,
+        "gamma": 0.1,
+        "delta": 2.0,
+        "web_cap": 0.1,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "3d_guard_relax",
+    "phases": 6,
+    "fineweb": 0.10000000000000359,
+    "finemath": 0.5734552400070063,
+    "codeparrot": 0.32654475999299015,
+    "notes": "Guarded warmup with relaxed Pareto vs fixed reference",
+    "details": {
+      "objective": -1.7188770900288566,
+      "prior_objective": -1.5654676952957467,
+      "parameters": {
+        "init": false,
+        "sparse": false,
+        "guard": true,
+        "cap_only": false,
+        "matched": false,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 2.0,
+        "web_cap": 0.1,
+        "epsilon": 0.1
+      }
+    }
+  },
+  {
+    "id": "3d_cap_warm",
+    "phases": 6,
+    "fineweb": 0.09999999999999976,
+    "finemath": 0.4354853343569123,
+    "codeparrot": 0.46451466564308797,
+    "notes": "Same as free_warm but only FineWeb caps added",
+    "details": {
+      "objective": -1.933284532440586,
+      "prior_objective": -1.5654676952957467,
+      "parameters": {
+        "init": false,
+        "sparse": false,
+        "guard": false,
+        "cap_only": true,
+        "matched": false,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 0,
+        "web_cap": 0.1,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "3d_guard_web5",
+    "phases": 6,
+    "fineweb": 0.05000000000000019,
+    "finemath": 0.5808003312885759,
+    "codeparrot": 0.369199668711424,
+    "notes": "Guarded warmup, tighter 5% overall FineWeb cap",
+    "details": {
+      "objective": -1.6326027675621835,
+      "prior_objective": -1.5654676952957467,
+      "parameters": {
+        "init": false,
+        "sparse": false,
+        "guard": true,
+        "cap_only": false,
+        "matched": false,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "gamma": 1.0,
+        "delta": 2.0,
+        "web_cap": 0.05,
+        "epsilon": null
+      }
+    }
+  },
+  {
+    "id": "3d_original_static",
+    "phases": 1,
+    "fineweb": 0.27901768119671666,
+    "finemath": 0.2671381499633307,
+    "codeparrot": 0.45384416883995254,
+    "notes": "Matched static control for original 8.43% TiKMiX",
+    "details": {}
+  }
+]

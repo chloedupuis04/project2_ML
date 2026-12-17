@@ -1,0 +1,47 @@
+{
+  "step": 955,
+  "sources": [
+    "finemath",
+    "codeparrot"
+  ],
+  "targets": [
+    "finemath",
+    "codeparrot"
+  ],
+  "prior": {
+    "finemath": 0.7,
+    "codeparrot": 0.3
+  },
+  "S": [
+    [
+      0.002321361331269145,
+      0.0009942699689418077
+    ],
+    [
+      0.00104042561724782,
+      0.0012764862040057778
+    ]
+  ],
+  "method": "hessian",
+  "damping": 10.0,
+  "diagnostics": [
+    {
+      "relative_residual": 0.02637455140441866,
+      "iterations": 2
+    },
+    {
+      "relative_residual": 0.02729409156033397,
+      "iterations": 2
+    }
+  ],
+  "tokens_processed": {
+    "gradient": 2097152,
+    "curvature": 393216
+  },
+  "sequence_length": 1024,
+  "batch_size": 4,
+  "gradient_batches": 128,
+  "curvature_batches_per_domain": 8,
+  "gradient_flops_estimate": 633321415507968,
+  "curvature_flops_estimate_rough": 237495530815488
+}

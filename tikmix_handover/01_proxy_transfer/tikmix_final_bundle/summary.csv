@@ -1,0 +1,20 @@
+id,phases,fineweb,finemath,codeparrot,notes
+2d_free_init,6,0,0.5132645403839976,0.48673545961600245,Unconstrained reference including initialization
+2d_free_warm,6,0,0.5568263547861806,0.4431736452138193,Static first 191 steps; otherwise free
+2d_guard_warm,6,0,0.6102099294905158,0.3897900705094842,"Warmup, prior penalty, math bounds, web caps if applicable"
+2d_guard_static,1,0,0.6102099294905158,0.3897900705094842,Matched static control for guard_warm
+2d_guard_mean,6,0,0.6999999999999866,0.3000000000000135,"Same as guard_warm, exact original scheduled average"
+2d_guard_sparse,4,0,0.6053058823834249,0.39469411761657514,"Same as guard_warm, three influence checkpoints"
+2d_guard_coeff,6,0,0.6704080777323566,0.3295919222676434,"Same as guard_warm, alternative objective coefficients"
+2d_guard_relax,6,0,0.6208366106287024,0.3791633893712976,Guarded warmup with relaxed Pareto vs fixed reference
+3d_free_init,6,0.268656914258158,0.23460934018895807,0.4967337455528839,Unconstrained reference including initialization
+3d_free_warm,6,0.2663323469455769,0.2874218652017849,0.44624578785263813,Static first 191 steps; otherwise free
+3d_guard_warm,6,0.10000000000000157,0.5650157232704403,0.33498427672955816,"Warmup, prior penalty, math bounds, web caps if applicable"
+3d_guard_static,1,0.10000000000000157,0.5650157232704403,0.33498427672955816,Matched static control for guard_warm
+3d_guard_mean,6,0.09999999999999991,0.7000000000000031,0.199999999999997,"Same as guard_warm, exact original scheduled average"
+3d_guard_sparse,4,0.09999999999999683,0.5650157232704404,0.3349842767295628,"Same as guard_warm, three influence checkpoints"
+3d_guard_coeff,6,0.08975046101499658,0.617140422201775,0.2931091167832284,"Same as guard_warm, alternative objective coefficients"
+3d_guard_relax,6,0.10000000000000359,0.5734552400070063,0.32654475999299015,Guarded warmup with relaxed Pareto vs fixed reference
+3d_cap_warm,6,0.09999999999999976,0.4354853343569123,0.46451466564308797,Same as free_warm but only FineWeb caps added
+3d_guard_web5,6,0.05000000000000019,0.5808003312885759,0.369199668711424,"Guarded warmup, tighter 5% overall FineWeb cap"
+3d_original_static,1,0.27901768119671666,0.2671381499633307,0.45384416883995254,Matched static control for original 8.43% TiKMiX

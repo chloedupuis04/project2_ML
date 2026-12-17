@@ -1,0 +1,37 @@
+{
+  "comment": "Offline TiKMiX-D inspired schedule; boundaries use threshold heuristic",
+  "schedule": [
+    {
+      "start": 0.0,
+      "end": 0.300314465408805,
+      "sources": {
+        "fineweb": 0.004396522325513263,
+        "finemath": 0.4005151118845364,
+        "codeparrot": 0.5950883657899503
+      }
+    },
+    {
+      "start": 0.300314465408805,
+      "end": 0.700733752620545,
+      "sources": {
+        "fineweb": 0.4782370500741239,
+        "finemath": 0.14523100453209958,
+        "codeparrot": 0.3765319453937765
+      }
+    },
+    {
+      "start": 0.700733752620545,
+      "end": 1.0,
+      "sources": {
+        "fineweb": 0.28804452219647225,
+        "finemath": 0.29640620588033545,
+        "codeparrot": 0.41554927192319224
+      }
+    }
+  ],
+  "validation_sources": {
+    "fineweb": 0.1,
+    "finemath": 0.7,
+    "codeparrot": 0.2
+  }
+}

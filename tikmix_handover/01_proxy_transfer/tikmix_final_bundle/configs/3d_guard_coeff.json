@@ -1,0 +1,64 @@
+{
+  "comment": "Final offline TiKMiX-inspired ablation; fixed checkpoint intervals, no strict Pareto constraint",
+  "schedule": [
+    {
+      "start": 0.0,
+      "end": 0.100104821802935,
+      "sources": {
+        "fineweb": 0.1,
+        "finemath": 0.7,
+        "codeparrot": 0.2
+      }
+    },
+    {
+      "start": 0.100104821802935,
+      "end": 0.300314465408805,
+      "sources": {
+        "fineweb": 0.03866676027246341,
+        "finemath": 0.6617816684575141,
+        "codeparrot": 0.2995515712700226
+      }
+    },
+    {
+      "start": 0.300314465408805,
+      "end": 0.500524109014675,
+      "sources": {
+        "fineweb": 0.15,
+        "finemath": 0.5798844850884087,
+        "codeparrot": 0.27011551491159125
+      }
+    },
+    {
+      "start": 0.500524109014675,
+      "end": 0.700733752620545,
+      "sources": {
+        "fineweb": 0.1411521924960737,
+        "finemath": 0.5535217086662396,
+        "codeparrot": 0.3053260988376868
+      }
+    },
+    {
+      "start": 0.700733752620545,
+      "end": 0.9009433962264151,
+      "sources": {
+        "fineweb": 0.06692519922914396,
+        "finemath": 0.6066197023525023,
+        "codeparrot": 0.32645509841835374
+      }
+    },
+    {
+      "start": 0.9009433962264151,
+      "end": 1.0,
+      "sources": {
+        "fineweb": 0.0031090664206312596,
+        "finemath": 0.668325057657592,
+        "codeparrot": 0.3285658759217767
+      }
+    }
+  ],
+  "validation_sources": {
+    "fineweb": 0.1,
+    "finemath": 0.7,
+    "codeparrot": 0.2
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "comment": "FineMath-16 source, matching configs/data/d12_m16.json on the RegMix branch.",
+  "pretrain": {
+    "finemath16": {"registry": "finemath", "num_shards": 16}
+  }
+}
